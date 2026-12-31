@@ -68,7 +68,7 @@ def test_cli_rejects_hardlink_to_input(tmp_path: Path) -> None:
     assert source.read_bytes() == basic_wmf()
 
 
-@pytest.mark.parametrize("arguments", [["--dpi", "0"], ["--dpi", "1201"], ["--size", "0", "30"]])
+@pytest.mark.parametrize("arguments", [["--dpi", "0"], ["--dpi", "1201"], ["--size", "0", "30"], ["--size", "1", str(1 << 64)]])
 def test_cli_invalid_arguments_exit_two(tmp_path: Path, arguments: list[str]) -> None:
     """参数错误在访问源文件前以退出码二报告。"""
     result = _run([str(tmp_path / "missing.wmf"), "-o", str(tmp_path / "out.png"), *arguments])

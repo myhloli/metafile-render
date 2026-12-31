@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.0
+
+- Use one Rust engine for WMF, EMF and EMF+ parsing and rendering in the standalone CLI, Rust SDK and Python binding. The Python wheel has no third-party runtime dependencies.
+- Keep the public Python API, structured errors, canvas limits and SVG with embedded PNG fallback. The standalone CLI and SDK work offline without Python or Office.
+- Improve viewport mapping, symbol and multibyte text, bitmap patterns and nested EMF replay. Review `partial` and `diagnostics` for approximated records.
+- Windows users upgrading from 0.4.x should compare raster output for their documents. Both `auto` and `replay` now select Rust. The Pillow GDI path and its fallback diagnostic are retired. PNG and WebP retain transparency. Fonts, spacing, antialiasing and support for Windows-specific records can differ. Private Python renderer modules have been removed.
+- The official wheels support GIL-enabled CPython 3.11–3.14 on macOS arm64, Linux x86-64 and arm64, and Windows x64 and arm64. The Rust SDK requires Rust 1.98 or newer.
+
 ## 0.4.2
 
 - Fix WMF/EMF text containing paragraph separators failing with Pillow 13.0 / RAQM 0.11.0. Clean single-line text before measurement and drawing, and remove XML-invalid characters before SVG output.

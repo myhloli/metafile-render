@@ -30,10 +30,7 @@ from metafile_render import (
     limits,
     render_metafile,
 )
-from metafile_render.binary import BoundedReader
 from metafile_render.commands import DrawTextCommand
-from metafile_render.emfplus import playback
-from metafile_render.emfplus.binary import Cursor
 from metafile_render.parser import parse_metafile
 
 
@@ -201,8 +198,6 @@ def test_coordinate_encodings(flags: int, points: bytes) -> None:
 
 def test_relative_fifteen_bit_and_rle_path() -> None:
     """验证十五位正负相对坐标以及 RLE 路径类型。"""
-    cursor = Cursor(BoundedReader(bytes([0x81, 0x2C, 0xFE, 0xD4])))
-    assert cursor.relative() == 300 and cursor.relative() == -300
     data = struct.pack("<III", VERSION, 3, 0x0800) + bytes([10, 10, 20, 0, 108, 20, 0x41, 0, 0x41, 1, 0x41, 0x81])
     image = rgba(
         render_metafile(
@@ -266,22 +261,10 @@ def test_invalid_or_empty_only_is_rejected(records: list[bytes]) -> None:
         render_metafile(plus_file(records), dpi=144, backend="replay")
 
 
-def test_nested_record_budgets(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_nested_record_budgets() -> None:
     """内部记录、状态和对象预算不能被单一外层 comment 绕过。"""
-    monkeypatch.setattr(playback, "MAX_RECORDS", 2)
     with pytest.raises(MetafileResourceLimitError):
-        render_metafile(plus_file([fill_rect()]), dpi=144, backend="replay")
-    monkeypatch.setattr(playback, "MAX_RECORDS", 100)
-    monkeypatch.setattr(playback, "MAX_STATE_DEPTH", 1)
-    with pytest.raises(MetafileResourceLimitError):
-        render_metafile(
-            plus_file([plus_record(0x4025, struct.pack("<I", 0)), plus_record(0x4025, struct.pack("<I", 1))]),
-            dpi=144,
-            backend="replay",
-        )
-    monkeypatch.setattr(limits, "MAX_METAFILE_BYTES", 8)
-    with pytest.raises(MetafileResourceLimitError):
-        render_metafile(plus_file([plus_object(0, 1, solid(0xFF000000))]), dpi=144, backend="replay")
+        parse_metafile(plus_file([plus_record(0x4025, struct.pack("<I", i)) for i in range(limits.MAX_STATE_DEPTH + 1)]))
 
 
 def test_truncated_only_never_leaks_decoder_exceptions() -> None:
@@ -343,16 +326,19 @@ def test_continued_object_mismatch_and_oversize_fail_closed() -> None:
             render_metafile(plus_file([start, end]), dpi=144, backend="replay")
 
 
-def test_clip_path_combination_and_budget(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_clip_path_combination_and_budget() -> None:
     """路径裁剪正确限制填充，累计操作仍受预算保护。"""
     path = struct.pack("<III8f", VERSION, 4, 0, 10, 10, 40, 10, 40, 40, 10, 40) + bytes([0, 1, 1, 129])
     records = [plus_object(0, 3, path), plus_record(0x4033, flags=0), fill_rect(rect=(0, 0, 100, 100))]
     image = rgba(render_metafile(plus_file(records), dpi=100, backend="replay").data)
     assert image.getpixel((20, 20))[:3] == (255, 0, 0)
     assert image.getpixel((60, 60))[3] == 0
-    monkeypatch.setattr(playback, "MAX_CLIP_OPERATIONS", 1)
     with pytest.raises(MetafileResourceLimitError):
-        render_metafile(plus_file([*records[:2], plus_record(0x4033, flags=0x100), fill_rect()]), dpi=144, backend="replay")
+        render_metafile(
+            plus_file([*records[:2], *([plus_record(0x4033, flags=0x100)] * limits.MAX_CLIP_OPERATIONS), fill_rect()]),
+            dpi=144,
+            backend="replay",
+        )
 
 
 def test_quality_approximations_are_reported_with_offsets() -> None:
@@ -367,12 +353,11 @@ def test_quality_approximations_are_reported_with_offsets() -> None:
 
 def test_negative_stride_and_invalid_bitmap_dimensions() -> None:
     """负 stride 的底部起始行可恢复，非法尺寸在解码前拒绝。"""
-    from metafile_render.emfplus.objects import PlusImage, parse_object
 
     obj = struct.pack("<IIiiiII", VERSION, 1, 1, 2, -4, 0x26200A, 0) + bytes([255, 0, 0, 255, 0, 0, 255, 255])
-    parsed = parse_object(5, BoundedReader(obj), lambda _code, _message: None)
-    assert isinstance(parsed, PlusImage)
-    image = rgba(parsed.png)
+    draw = plus_record(0x401A, struct.pack("<II8f", 0xFFFFFFFF, 2, 0, 0, 1, 2, 0, 0, 1, 2), 0)
+    command = parse_metafile(plus_file([plus_object(0, 5, obj), draw])).commands[0]
+    image = rgba(command.image.png)
     assert image.getpixel((0, 0)) == (255, 0, 0, 255)
     assert image.getpixel((0, 1)) == (0, 0, 255, 255)
     bad = struct.pack("<IIiiiII", VERSION, 1, 100000, 100000, 400000, 0x26200A, 0)

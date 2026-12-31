@@ -1,0 +1,10 @@
+Aileron Regular, version 1.102, Sora Sagano. The font name table states "No Rights Reserved."
+This subset is the default typeface distributed with Pillow 13.0.0 (src/PIL/ImageFont.py).
+The font is embedded as data and can be used without Python or Pillow.
+
+Rendering algorithms for mask scanning, alpha compositing and resampling follow PIL / Pillow 13.0.0 pixel conventions. See Pillow-LICENSE.
+
+Adobe Symbol to Unicode mappings are from Unicode, Inc., table version 1.0 (2011-07-12).
+The unmodified table and its notice are included in Adobe-Symbol.txt.
+Source https://unicode.org/Public/MAPPINGS/VENDORS/ADOBE/symbol.txt
+SHA-256 deb78ca840a429311939b9d165890873f71fb23ef223ceeb144a6c6d641a7e52

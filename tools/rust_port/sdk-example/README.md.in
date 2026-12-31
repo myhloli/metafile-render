@@ -1,0 +1,41 @@
+# Metafile Render @VERSION@ 独立 Rust SDK
+
+用 Rust 在进程内读取 WMF、EMF 和 EMF+，保留图形路径、文本与回放诊断，可写出 SVG、PNG、JPEG 和 WebP。库和命令行不需要 Python、Office、Windows GDI 或 DocVortex。安装 Rust 工具链和本机编译工具后即可离线构建。此包在 macOS ARM64 和 Rust 1.100.0 上测试。
+
+## 从示例开始
+
+在解压目录执行。先核对原始文件，再编译示例和命令行。示例读取随包的矩形 WMF，输出 SVG。第二条转换命令使用同一素材导出 PNG。重复运行时换用新的输出路径。
+
+```sh
+shasum -a 256 -c SHA256SUMS
+cargo run --manifest-path example/Cargo.toml --offline --locked --release -- example/rectangle.wmf result.svg
+cargo run --manifest-path rust/Cargo.toml --offline --locked --release -p metafile-render -- example/rectangle.wmf -o result.png
+```
+
+示例位于 `example/src/main.rs`。示例只启用库功能，二进制文件启用默认的 `cli` 特性。`example/rectangle.wmf` 取自 `rust/core/tests/v042.jsonl` 第一条生成的单元测试输入。
+
+## 接入应用
+
+在 SDK 的同级目录中创建应用后，给该应用的 Cargo.toml 增加依赖。已有 dependencies 区块时只增加其中一行。
+
+```toml
+[dependencies]
+metafile-render = { path = "../metafile-render-sdk-@VERSION@/rust/core", default-features = false }
+```
+
+在应用目录使用随包的离线配置构建。应用的其他依赖须在本机具备。若应用已有锁文件，可同时传入 `--locked`。
+
+```sh
+cargo build --release --offline --config ../metafile-render-sdk-@VERSION@/.cargo/config.toml
+```
+
+`render_metafile` 返回图像字节、尺寸、来源格式和诊断。遇到未完整支持的图元时，查看 `partial` 和 `diagnostics` 再判断能否采用。失败时通过 `MetafileError::code()` 区分错误。`parse_metafile` 适用于需要回放指令而无需编码图像的场景。`identify_metafile` 和 `wmf_comments` 可单独读取格式签名及 WMF 注释。
+
+## 复验与依赖
+
+```sh
+cargo test --manifest-path rust/Cargo.toml --offline --locked --release -p metafile-render
+cargo tree --manifest-path example/Cargo.toml --offline --locked --edges normal,build
+```
+
+`rust/core` 含完整核心、CLI、测试和字体。`rust/Cargo.toml` 为独立工作区清单，锁定依赖与原工作区版本和校验值相同。`registry` 保留 @COUNT@ 个第三方包的源文件及随附声明，索引见 `dependencies.json`。库采用 MIT 许可证，字体和符号的来源及许可见 `rust/core/fonts/NOTICE`。Python 绑定单独提供。

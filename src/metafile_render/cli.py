@@ -74,6 +74,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     output_format = _OUTPUT_FORMATS.get(arguments.output.suffix.lower())
     if output_format is None:
         parser.error("output extension must be .svg, .png, .jpg, .jpeg or .webp")
+    if arguments.size and max(arguments.size) >= 1 << 64:
+        parser.error("--size dimensions must fit in unsigned 64-bit integers")
     if arguments.dpi is not None and arguments.dpi > 1200:
         parser.error("--dpi must be between 1 and 1200")
     try:

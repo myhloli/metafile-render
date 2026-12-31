@@ -20,12 +20,14 @@ verify_artifacts = sys.modules["verify_release_artifacts"].verify_artifacts
 verify_wheel = sys.modules["verify_release_artifacts"].verify_wheel
 
 
-def _wheel(directory: Path, platform: str, *, tag: str = "cp311-abi3", native: bool = True) -> Path:
+def _wheel(directory: Path, platform: str, *, tag: str = "cp311-abi3", native: bool = True, dependency: str = "") -> Path:
     """构造包含真实结构元数据的门禁样本，不把伪二进制用于运行验证。"""
     path = directory / f"metafile_render-0.3.1-{tag}-{platform}.whl"
     info = "metafile_render-0.3.1.dist-info/"
     with ZipFile(path, "w") as package:
-        package.writestr(info + "METADATA", "Name: metafile-render\nVersion: 0.3.1\nRequires-Python: >=3.11,<3.15\n")
+        package.writestr(
+            info + "METADATA", "Name: metafile-render\nVersion: 0.3.1\nRequires-Python: >=3.11,<3.15\n" + dependency
+        )
         package.writestr(info + "WHEEL", f"Root-Is-Purelib: false\nTag: {tag}-{platform}\n")
         if native:
             suffix = "pyd" if platform.startswith("win_") else "abi3.so"
@@ -108,3 +110,15 @@ def test_relative_install_output_uses_absolute_python(tmp_path: Path, monkeypatc
     report = checker.check_distribution(distribution, root, None)
     assert len(calls) == 3
     assert report["distribution"] == distribution.name
+
+
+def test_retired_components_are_rejected(tmp_path: Path) -> None:
+    """运行时依赖和上次构建残留的 Python 后端不得进入新包。"""
+    platform = next(iter(EXPECTED_PLATFORMS))
+    with pytest.raises(AssertionError, match="Unexpected runtime dependency"):
+        verify_wheel(_wheel(tmp_path, platform, dependency="Requires-Dist: Pillow>=11\n"))
+    wheel = _wheel(tmp_path, platform)
+    with ZipFile(wheel, "a") as archive:
+        archive.writestr("metafile_render/backends/gdi.py", "")
+    with pytest.raises(AssertionError, match="Retired renderer"):
+        verify_wheel(wheel)

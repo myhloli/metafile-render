@@ -25,23 +25,29 @@ Metafile Render converts Windows Metafile (**WMF**) and Enhanced Metafile (**EMF
 graphics into **SVG, PNG, JPEG, and WebP**. Use it to display legacy graphics in a
 browser or process metafile images extracted from Office documents.
 
-- **Cross-platform** — runs on Linux, macOS, and Windows.
-- **Simple setup** — only Pillow and pyclipper; no Office or external converter required.
-- **Python and CLI** — integrate a single function or convert files from your terminal.
+- **Offline conversion** — extract document graphics in a Rust application or run the standalone executable.
+- **Shared output** — use the same parser, drawing engine and encoders from Rust, the CLI and Python.
+- **Small runtime** — run Rust without Python or install the Python binding without Pillow, pyclipper or Office.
 - **Visible diagnostics** — inspect partial rendering, approximations, and skipped content.
 
 ## Quick start
 
-Requires **GIL-enabled CPython 3.11–3.14**.
+Download the [standalone CLI or offline Rust SDK](https://github.com/myhloli/metafile-render/releases/tag/v1.0.0) for version 1.0.0.
+Extract the CLI archive and run `./metafile-render input.emf -o output.svg` (on Windows, `.\metafile-render.exe`).
+
+To build from source, run these commands in the repository root with Rust 1.98 or newer.
 
 ```bash
-pip install metafile-render
+cargo build --manifest-path rust/Cargo.toml --locked --release -p metafile-render
+rust/target/release/metafile-render input.emf -o output.svg
 ```
 
-Convert an existing EMF file to SVG:
+Rust applications can use the [library](https://github.com/myhloli/metafile-render/blob/v1.0.0/rust/core/README.md) with default features disabled.
+For Python, install the binding in a GIL-enabled CPython 3.11–3.14 environment.
 
 ```bash
-metafile-render input.emf -o output.svg
+python -m pip install "metafile-render>=1,<2"
+python -m metafile_render input.emf -o output.svg
 ```
 
 WMF files use the same command. The output extension selects the format.
@@ -75,7 +81,7 @@ information, and diagnostics. Its default output is PNG at **200 DPI**.
 | `output_format` | `"png"` | `svg`, `png`, `jpeg`, or `webp` |
 | `dpi` | `None` → `200` | Resolution for all outputs, including SVG; integer from 1 to 1200 |
 | `size_hint` | `None` | Pixel dimensions `(width, height)`; useful for WMF without physical dimensions |
-| `backend` | `"auto"` | Automatic backend selection; `"replay"` forces the portable engine |
+| `backend` | `"auto"` | Both `"auto"` and `"replay"` use the Rust engine |
 
 Canvas limits may reduce the requested dimensions. See the
 [API reference](https://github.com/myhloli/metafile-render/blob/main/docs/reference.md#python-api)
@@ -99,27 +105,27 @@ input and output must be different files. Diagnostics are printed to stderr.
 
 | Topic | What to expect |
 | :--- | :--- |
-| Backends | SVG always uses portable replay. With `auto`, eligible raster outputs use Pillow's native GDI renderer on Windows and replay elsewhere; native capability/load failures fall back to replay. |
-| Transparency | Replay preserves transparency in PNG and WebP. Native GDI and JPEG use a white background. |
+| Backends | All platforms run the same Rust engine. The Pillow GDI path on Windows has been retired. |
+| Transparency | PNG and WebP preserve transparency. JPEG uses a white background. |
 | SVG | Output is self-contained, including embedded images. Some operations use a raster image inside SVG. |
-| EMF+ | Common EMF+ Only content is supported. Dual files use their EMF fallback stream. Full GDI+ fidelity is not guaranteed. |
+| WMF | Window and frame scaling, source-free PATCOPY fills, common 8×8 two-color brushes, multibyte spacing and Symbol math glyphs are supported. |
+| EMF+ | Common Only graphics, bounded embedded EMFs and centered elliptical gradients are supported. Dual files use the EMF stream unless they contain only comments with EMF+ drawing. Some GDI+ effects are approximated. |
 | Fonts | System fonts are used and may be substituted. Install the source document's fonts for closer text fidelity. |
 
-The Rust extension is required. Releases provide `cp311-abi3` wheels for Linux
-x86-64/aarch64, Windows x64/ARM64, and macOS 14+ arm64. Pure Python wheels and
-source distributions are not published.
+The Python binding uses a `cp311-abi3` extension. Build targets include Linux
+x86-64/aarch64, Windows x64/ARM64 and macOS 14+ arm64. See the
+[migration report](https://github.com/myhloli/metafile-render/blob/v1.0.0/docs/rust-migration.md) for local validation scope.
 
 Approximated or skipped content is reported through `partial=True` and
-`diagnostics`. Font substitution or a backend fallback alone does not mark a
+`diagnostics`. Font substitution alone does not mark a
 result as partial. Malformed, unsupported, or over-budget inputs can raise
 `MetafileError`; the CLI reports conversion errors with a nonzero exit code.
 A completed partial conversion exits with code `0`.
 
 Text cleanup reports `text_control_filtered` when paragraph separators or
-XML-invalid characters are removed from a single-line text run. A known RAQM
-layout failure skips only the affected text command and reports
-`text_layout_failed`. Both set `partial=True`; explicit character advances,
-background rectangles, and unrelated drawing commands are preserved.
+XML-invalid characters are removed from a single-line text run. This sets `partial=True`.
+Explicit character advances, background rectangles and unrelated drawing
+commands are preserved. Glyph coverage and text layout depend on installed fonts.
 
 ## Documentation and support
 

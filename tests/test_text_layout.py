@@ -4,13 +4,11 @@ from __future__ import annotations
 
 import base64
 import struct
-from dataclasses import replace
 from io import BytesIO
-from typing import Any, NoReturn
 from xml.etree import ElementTree as ET
 
 import pytest
-from PIL import Image, ImageDraw, ImageFont, features
+from PIL import Image
 
 from _emfplus_test_utils import font_object, plus_file, plus_record, string_record
 from _metafile_test_utils import (
@@ -28,15 +26,11 @@ from _metafile_test_utils import (
     wmf_set_text_align,
     wmf_textout,
 )
-from metafile_render import MetafileResourceLimitError, render_metafile
-from metafile_render.backends import svg as svg_backend
+from metafile_render import render_metafile
 from metafile_render.commands import DrawTextCommand
-from metafile_render.context import ReplayContext
-from metafile_render.fonts.resolve import resolve_font
 from metafile_render.models import MetafileOutputFormat
 from metafile_render.parser import parse_metafile
 from metafile_render.primitives import Point
-from metafile_render.render import encode_document
 
 _NS = "{http://www.w3.org/2000/svg}"
 _SEPARATORS = "\n\r\x1c\x1d\x1e\x85\u2029"
@@ -168,7 +162,7 @@ def test_explicit_advances_keep_positions_alignment_and_current_point(source: st
     assert first.text == "AB"
     assert first.positions == ((50, 40), (80, 43 if source == "emf" else 40))
     assert first.advance_end == second.origin == (110, 46 if source == "emf" else 40)
-    svg, _mime = encode_document(document, "svg")
+    svg = render_metafile(data, output_format="svg", dpi=100, size_hint=(100, 100)).data
     root, _fallback = _svg(svg)
     nodes = list(root.iter(f"{_NS}text"))
     offset = 60 if alignment == 2 else 30
@@ -190,136 +184,6 @@ def test_control_only_text_retains_explicit_background_and_clip(source: str) -> 
     with Image.open(BytesIO(fallback)) as image:
         assert image.getpixel((image.width // 2, image.height // 3))[3] == 255
         assert image.getpixel((0, 0))[3] == 0
-
-
-@pytest.mark.parametrize("source", ["wmf", "emf"])
-def test_updatecp_layout_failure_keeps_previous_position(monkeypatch: pytest.MonkeyPatch, source: str) -> None:
-    """推进距离计算失败只跳过当前文字，并保留当前位置供后续记录使用。"""
-    original = ImageFont.FreeTypeFont.getlength
-
-    def fail_length(self: ImageFont.FreeTypeFont, text: str, *args: Any, **kwargs: Any) -> float:
-        """模拟清理后仍发生的 RAQM 布局失败。"""
-        if text == "FAIL":
-            raise RuntimeError("raqm_layout() failed.")
-        return original(self, text, *args, **kwargs)
-
-    monkeypatch.setattr(ImageFont.FreeTypeFont, "getlength", fail_length)
-    if source == "emf":
-        data = build_emf(
-            [
-                emf_move_to(10, 30),
-                emf_set_text_align(1),
-                emf_text("FAIL", 0, 0, dx=None),
-                emf_text("OK", 0, 0, dx=None),
-                emf_text("NEXT", 0, 0, dx=None),
-            ]
-        )
-    else:
-        data = build_placeable_wmf(
-            [
-                wmf_move_to(10, 30),
-                wmf_set_text_align(1),
-                wmf_textout("FAIL", 0, 0),
-                wmf_textout("OK", 0, 0),
-                wmf_textout("NEXT", 0, 0),
-            ]
-        )
-    document = parse_metafile(data, dpi=100)
-    first, second = [c for c in document.commands if isinstance(c, DrawTextCommand)]
-    assert first.text == "OK" and first.origin == (10, 30)
-    assert second.origin[0] > first.origin[0]
-    assert document.partial and len([d for d in document.diagnostics if d.code == "text_layout_failed"]) == 1
-    result = render_metafile(data, backend="replay")
-    assert result.partial
-
-
-@pytest.mark.parametrize("phase", ["vector", "raster_bbox", "raster"])
-@pytest.mark.parametrize("rotation", [0, 35])
-@pytest.mark.parametrize("explicit_background", [False, True])
-def test_layout_failure_is_atomic_and_shared_by_svg_and_png(
-    monkeypatch: pytest.MonkeyPatch, phase: str, rotation: int, explicit_background: bool
-) -> None:
-    """矢量或栅格阶段失败均丢弃整条文字，保留显式背景和后续文字且诊断一次。"""
-    context = ReplayContext()
-    document = parse_metafile(
-        build_emf(
-            [_ext_text("AX", advances=[(10, 0)] * 2, options=6 if explicit_background else 0), emf_text("OK", 10, 80, dx=None)]
-        ),
-        dpi=100,
-        context=context,
-    )
-    original_bad = document.commands[0]
-    assert isinstance(original_bad, DrawTextCommand)
-    bad = replace(original_bad, rotation=rotation, font=replace(original_bad.font, underline=True, strikeout=True))
-    document = replace(document, commands=(bad, *document.commands[1:]))
-    expected = replace(document, commands=(replace(bad, text="", positions=()), *document.commands[1:]))
-    expected_svg, _mime = encode_document(expected, "svg")
-    expected_png, _mime = encode_document(expected, "png")
-    if phase == "vector":
-        original_bounds = svg_backend._text_background_bounds
-
-        def fail_bounds(command: DrawTextCommand, *args: Any, **kwargs: Any) -> tuple[float, float, float, float]:
-            """只在 SVG 文字背景度量时失败，检查 PNG 是否共享跳过结果。"""
-            if command.text == "AX":
-                raise RuntimeError("raqm_layout() failed.")
-            return original_bounds(command, *args, **kwargs)
-
-        monkeypatch.setattr(svg_backend, "_text_background_bounds", fail_bounds)
-    elif phase == "raster_bbox":
-        original_bbox = ImageDraw.ImageDraw.textbbox
-
-        def fail_bbox(self: ImageDraw.ImageDraw, xy: Point, text: str, *args: Any, **kwargs: Any) -> Any:
-            """让真正的 Pillow 字形或背景度量失败，避免只测试绘制入口。"""
-            if text == "X":
-                raise RuntimeError("raqm_layout() failed.")
-            return original_bbox(self, xy, text, *args, **kwargs)
-
-        monkeypatch.setattr(ImageDraw.ImageDraw, "textbbox", fail_bbox)
-    else:
-        original_text = ImageDraw.ImageDraw.text
-
-        def fail_text(self: ImageDraw.ImageDraw, xy: Point, text: str, *args: Any, **kwargs: Any) -> None:
-            """先成功绘制 A，再让 X 失败以验证整条命令的原子性。"""
-            if text == "X":
-                raise RuntimeError("raqm_layout() failed.")
-            original_text(self, xy, text, *args, **kwargs)
-
-        monkeypatch.setattr(ImageDraw.ImageDraw, "text", fail_text)
-        png, _mime = encode_document(document, "png", context=context)
-        assert _pixels(png) == _pixels(expected_png)
-    svg, _mime = encode_document(document, "svg", context=context)
-    root, fallback = _svg(svg)
-    assert "".join(node.text or "" for node in root.iter(f"{_NS}text")) == "OK"
-    assert _pixels(fallback) == _pixels(_svg(expected_svg)[1])
-    warnings = [d for d in context.diagnostics.freeze() if d.code == "text_layout_failed"]
-    assert context.partial and len(warnings) == 1
-    assert warnings[0].record_type == 84 and warnings[0].offset == 88
-
-
-@pytest.mark.parametrize(
-    "error",
-    [
-        RuntimeError("unrelated failure"),
-        MemoryError("raqm_layout() failed."),
-        MetafileResourceLimitError("raqm_layout() failed."),
-    ],
-)
-@pytest.mark.parametrize("phase", ["measure", "draw"])
-def test_unrelated_and_resource_errors_propagate(monkeypatch: pytest.MonkeyPatch, error: Exception, phase: str) -> None:
-    """未知运行时错误、内存错误和资源预算错误不能被文字降级吞掉。"""
-
-    def fail(*_args: Any, **_kwargs: Any) -> NoReturn:
-        """向真实度量或绘制入口注入必须传播的异常。"""
-        raise error
-
-    if phase == "measure":
-        monkeypatch.setattr(ImageFont.FreeTypeFont, "getlength", fail)
-        data = build_emf([emf_set_text_align(1), emf_text("A", 10, 30, dx=None)])
-    else:
-        monkeypatch.setattr(ImageDraw.ImageDraw, "text", fail)
-        data = _scene("A", "emf")
-    with pytest.raises(type(error), match=str(error).replace("(", r"\(").replace(")", r"\)")):
-        render_metafile(data, output_format="svg", backend="replay")
 
 
 def test_emfplus_lines_and_driver_positions_keep_original_meaning() -> None:
@@ -374,46 +238,6 @@ def test_emfplus_realized_advance_cleans_before_measurement() -> None:
     _svg(render_metafile(data, output_format="svg", backend="replay").data)
 
 
-@pytest.mark.parametrize("source", ["draw_string", "driver_string"])
-def test_emfplus_measurement_failure_keeps_following_text(monkeypatch: pytest.MonkeyPatch, source: str) -> None:
-    """EMF+ 行宽或逐字推进失败不终止后续记录，同源多次失败只报告一次。"""
-    original = ImageFont.FreeTypeFont.getlength
-
-    def fail_length(self: ImageFont.FreeTypeFont, text: str, *args: Any, **kwargs: Any) -> float:
-        """让指定测试字符的实际字体度量失败。"""
-        if "X" in text:
-            raise RuntimeError("raqm_layout() failed.")
-        return original(self, text, *args, **kwargs)
-
-    monkeypatch.setattr(ImageFont.FreeTypeFont, "getlength", fail_length)
-    failed = string_record("X\nX") if source == "draw_string" else _driver_string("AX", realized=True)
-    data = plus_file([font_object(), failed, string_record("OK")])
-    document = parse_metafile(data, dpi=100)
-    assert [c.text for c in document.commands if isinstance(c, DrawTextCommand)] == ["OK"]
-    warnings = [d for d in document.diagnostics if d.code == "text_layout_failed"]
-    assert len(warnings) == 1 and warnings[0].record_type == (0x401C if source == "draw_string" else 0x4036)
-    assert warnings[0].offset is not None
-    _svg(render_metafile(data, output_format="svg", backend="replay").data)
-
-
-@pytest.mark.parametrize("source", ["wmf", "emf", "emfplus", "emfplus_driver"])
-def test_filtered_characters_still_consume_input_budget(monkeypatch: pytest.MonkeyPatch, source: str) -> None:
-    """控制字符即使没有生成可见字形，也不能绕过原始输入点数预算。"""
-    from metafile_render import limits
-
-    monkeypatch.setattr(limits, "MAX_TOTAL_POINTS", 4)
-    if source == "wmf":
-        data = build_placeable_wmf([wmf_textout("\r" * 5, 0, 0)])
-    elif source == "emf":
-        data = build_emf([emf_text("\r" * 5, 0, 0, dx=None)])
-    elif source == "emfplus":
-        data = plus_file([font_object(), string_record("\r" * 5)])
-    else:
-        data = plus_file([font_object(), _driver_string("\r" * 5, realized=True)])
-    with pytest.raises(MetafileResourceLimitError):
-        render_metafile(data, backend="replay")
-
-
 def test_normal_unicode_and_format_controls_are_preserved() -> None:
     """中英文、阿拉伯文、TAB、组合字符及双向/连字控制符不被广泛过滤。"""
     text = "中文 العربية e\u0301 \t\u200c\u200d\u200e\u200f\u2028\u202aAB\u202c"
@@ -439,31 +263,8 @@ def test_glyph_indices_are_not_filtered_as_unicode_controls() -> None:
     assert not any(d.code == "text_control_filtered" for d in document.diagnostics)
 
 
-def test_failure_does_not_skip_identical_text_in_another_record(monkeypatch: pytest.MonkeyPatch) -> None:
-    """两条文字相同但来源不同的命令只跳过实际失败的一条。"""
-    original = svg_backend._text_background_bounds
-
-    def fail_first(command: DrawTextCommand, *args: Any, **kwargs: Any) -> tuple[float, float, float, float]:
-        """模拟只有第一条记录的背景度量失败。"""
-        if command.origin == (10, 30):
-            raise RuntimeError("raqm_layout() failed.")
-        return original(command, *args, **kwargs)
-
-    monkeypatch.setattr(svg_backend, "_text_background_bounds", fail_first)
-    data = build_emf([emf_text("SAME", 10, 30, dx=None), emf_text("SAME", 10, 70, dx=None)])
-    result = render_metafile(data, output_format="svg", size_hint=(100, 100), backend="replay")
-    root, _fallback = _svg(result.data)
-    nodes = list(root.iter(f"{_NS}text"))
-    assert len(nodes) == 1 and nodes[0].text == "SAME" and nodes[0].attrib["y"] == "70"
-
-
-@pytest.mark.skipif(not features.check("raqm"), reason="RAQM is unavailable outside the dedicated required CI job")
-def test_real_raqm_cjk_control_text() -> None:
-    """使用真实 RAQM 和 CJK 字体请求验证混合控制字符，专用 CI 强制检查 RAQM 可用。"""
-    resolved = resolve_font("Noto Sans CJK SC", 12, 400, False, 134)
-    if "Noto" not in resolved.family:
-        pytest.skip("Noto CJK is unavailable outside the dedicated required CI job")
-    assert resolved.font.layout_engine == ImageFont.Layout.RAQM
+def test_cjk_control_text() -> None:
+    """验证中日韩文字含控制字符时，SVG 和后备图都保留可见文字。"""
     font_record = bytearray(emf_font(1, "Noto Sans CJK SC"))
     font_record[35] = 134
     data = build_emf([bytes(font_record), emf_select_object(1), emf_text("中" + _SEPARATORS + "文", 10, 40, dx=None)])

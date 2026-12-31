@@ -1,85 +1,68 @@
-//! 有界点列与 ROP 字节内核；GDI 状态和诊断仍由 Python 管理。
-
+//! CPython ABI3 适配层，借用不可变输入并在释放 GIL 后调用独立 Rust 库。
 mod rop;
+use metafile_render::{
+    kernels::{decode_transform_impl, MappedPoints, Matrix, PointError},
+    MetafileError, RenderOptions,
+};
+use pyo3::{
+    exceptions::{PyMemoryError, PyRuntimeError, PyValueError},
+    prelude::*,
+    types::PyBytes,
+};
+use std::sync::atomic::{AtomicUsize, Ordering};
 
-use pyo3::exceptions::{PyMemoryError, PyValueError};
-use pyo3::prelude::*;
+static RENDERS: AtomicUsize = AtomicUsize::new(0);
 
-type Point = (f64, f64);
-type Matrix = (f64, f64, f64, f64, f64, f64);
-type MappedPoints = (Vec<Point>, Option<Point>);
-
-const MAX_POINTS: usize = 1_000_000;
-const MAX_COORDINATE: f64 = 1e12;
-
-enum PointError {
-    Count,
-    Boundary,
-    Matrix,
-    Coordinate,
-    Allocation,
+/// 在绑定边界保留原始错误码和信息，由 Python 转换为原有异常类。
+fn render_error(e: MetafileError) -> PyErr {
+    PyValueError::new_err((e.code(), e.to_string()))
 }
 
-/// 校验完整输入范围后批量解码并变换，保留最后一个未变换的逻辑坐标。
-fn decode_transform_impl(
+/// 从不可变输入一次生成最终结果，元数据不包含图片的数值数组。
+#[pyfunction]
+fn render<'py>(
+    py: Python<'py>,
     data: &[u8],
-    offset: usize,
-    count: usize,
-    compact: bool,
-    matrix: Matrix,
-) -> Result<MappedPoints, PointError> {
-    if count > MAX_POINTS {
-        return Err(PointError::Count);
-    }
-    let stride = if compact { 4 } else { 8 };
-    let size = count.checked_mul(stride).ok_or(PointError::Boundary)?;
-    let end = offset.checked_add(size).ok_or(PointError::Boundary)?;
-    let bytes = data.get(offset..end).ok_or(PointError::Boundary)?;
-    if count == 0 {
-        // 与空 Python 点列一致：未消费任何点时不提前校验矩阵。
-        return Ok((Vec::new(), None));
-    }
-    let (a, b, c, d, e, f) = matrix;
-    if [a, b, c, d, e, f]
-        .iter()
-        .any(|value| !value.is_finite() || value.abs() > MAX_COORDINATE)
-    {
-        return Err(PointError::Matrix);
-    }
-    let mut mapped = Vec::new();
-    mapped
-        .try_reserve_exact(count)
-        .map_err(|_| PointError::Allocation)?;
-    let mut last = None;
-    for item in bytes.chunks_exact(stride) {
-        let (x, y) = if compact {
-            (
-                i16::from_le_bytes([item[0], item[1]]) as f64,
-                i16::from_le_bytes([item[2], item[3]]) as f64,
-            )
-        } else {
-            (
-                i32::from_le_bytes([item[0], item[1], item[2], item[3]]) as f64,
-                i32::from_le_bytes([item[4], item[5], item[6], item[7]]) as f64,
-            )
-        };
-        // 保持 Python 的乘法与加法顺序；不用 mul_add 或近似数学选项。
-        let mapped_x = (a * x + c * y) + e;
-        let mapped_y = (b * x + d * y) + f;
-        if !mapped_x.is_finite()
-            || !mapped_y.is_finite()
-            || mapped_x.abs() > MAX_COORDINATE
-            || mapped_y.abs() > MAX_COORDINATE
-        {
-            return Err(PointError::Coordinate);
-        }
-        mapped.push((mapped_x, mapped_y));
-        last = Some((x, y));
-    }
-    Ok((mapped, last))
+    output_format: &str,
+    dpi: u32,
+    backend: &str,
+    size_hint: Option<(u64, u64)>,
+) -> PyResult<(Bound<'py, PyBytes>, String)> {
+    let opts = RenderOptions {
+        output_format: output_format.parse().map_err(render_error)?,
+        dpi,
+        size_hint,
+        backend: backend.parse().map_err(render_error)?,
+    };
+    let out = py
+        .detach(|| metafile_render::render_metafile(data, opts))
+        .map_err(render_error)?;
+    RENDERS.fetch_add(1, Ordering::Relaxed);
+    let meta = serde_json::to_string(&out).map_err(|e| PyRuntimeError::new_err(e.to_string()))?;
+    Ok((PyBytes::new(py, &out.data), meta))
 }
 
-/// 将内部校验失败转换成内部接口异常，Python 调用层负责重演原异常语义。
+/// 只为开发工具导出解析结果，常规渲染完全在 Rust 内消费图元指令。
+#[pyfunction]
+fn parse(py: Python<'_>, data: &[u8], dpi: u32, size_hint: Option<(u64, u64)>) -> PyResult<String> {
+    let opts = RenderOptions {
+        dpi,
+        size_hint,
+        ..Default::default()
+    };
+    py.detach(|| {
+        let doc = metafile_render::parse_metafile(data, opts).map_err(render_error)?;
+        serde_json::to_string(&doc).map_err(|e| PyRuntimeError::new_err(e.to_string()))
+    })
+}
+
+/// 报告已经成功返回的原生渲染次数，便于独立进程验收。
+#[pyfunction]
+fn render_count() -> usize {
+    RENDERS.load(Ordering::Relaxed)
+}
+
+/// 将内部校验失败转换成内部接口异常，保留既有异常种类。
 fn point_error(error: PointError) -> PyErr {
     match error {
         PointError::Count => PyValueError::new_err("point count exceeds native limit"),
@@ -108,7 +91,10 @@ fn decode_transform_points(
 /// 注册点列、ROP 内核与接口身份，确保加载器和发行物可核验。
 #[pymodule]
 fn _metafile_points(module: &Bound<'_, PyModule>) -> PyResult<()> {
-    module.add("PROTOCOL_VERSION", 3)?;
+    module.add("PROTOCOL_VERSION", 4)?;
+    module.add_function(wrap_pyfunction!(render, module)?)?;
+    module.add_function(wrap_pyfunction!(parse, module)?)?;
+    module.add_function(wrap_pyfunction!(render_count, module)?)?;
     module.add(
         "BUILD_PROFILE",
         if cfg!(debug_assertions) {

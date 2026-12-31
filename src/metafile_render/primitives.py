@@ -20,7 +20,7 @@ class Color:
     alpha: int = 255
 
     def rgba(self) -> tuple[int, int, int, int]:
-        """返回 Pillow 可直接消费的 RGBA 元组。"""
+        """返回 标准的 RGBA 元组。"""
         return self.red, self.green, self.blue, self.alpha
 
     def svg(self) -> str:
@@ -76,27 +76,6 @@ class Matrix:
     d: float = 1.0
     e: float = 0.0
     f: float = 0.0
-
-    def transform_point(self, point: Point) -> Point:
-        """把单点应用到当前仿射变换。"""
-        x, y = point
-        return self.a * x + self.c * y + self.e, self.b * x + self.d * y + self.f
-
-    def transform_vector(self, vector: Point) -> Point:
-        """只应用线性部分，避免平移污染长度和方向。"""
-        x, y = vector
-        return self.a * x + self.c * y, self.b * x + self.d * y
-
-    def then(self, following: Matrix) -> Matrix:
-        """返回先应用当前矩阵、再应用 following 的组合矩阵。"""
-        return Matrix(
-            a=following.a * self.a + following.c * self.b,
-            b=following.b * self.a + following.d * self.b,
-            c=following.a * self.c + following.c * self.d,
-            d=following.b * self.c + following.d * self.d,
-            e=following.a * self.e + following.c * self.f + following.e,
-            f=following.b * self.e + following.d * self.f + following.f,
-        )
 
 
 @dataclass(frozen=True, slots=True)

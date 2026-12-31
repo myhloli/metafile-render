@@ -18,9 +18,8 @@ from _metafile_test_utils import (
     emf_stroke_path,
 )
 
+from _record_ids import EmfRecord
 from metafile_render.commands import DrawPathCommand
-from metafile_render.context import ReplayContext
-from metafile_render.gdi.record_types import EmfRecord
 from metafile_render.models import MetafileResourceLimitError
 from metafile_render.parser import parse_metafile
 
@@ -50,7 +49,6 @@ def _extreme_transform_records() -> list[bytes]:
 @pytest.mark.parametrize("active_path", [False, True])
 def test_zero_extent_keeps_every_diagnostic_and_truncation(record_type: int, active_path: bool) -> None:
     """退化 POLYLINETO 保留两轮点映射及 current position 的全部诊断。"""
-    context = ReplayContext()
     records = [emf_record(17, struct.pack("<i", 8)), emf_record(9, struct.pack("<2i", 0, 100))]
     if active_path:
         records.append(emf_begin_path())
@@ -59,7 +57,7 @@ def test_zero_extent_keeps_every_diagnostic_and_truncation(record_type: int, act
     records.append(_poly_record(record_type, [(index, index % 10) for index in range(130)]))
     if active_path:
         records.extend([emf_end_path(), emf_stroke_path()])
-    document = parse_metafile(build_emf(records), context=context)
+    document = parse_metafile(build_emf(records))
 
     assert document.partial
     assert len(document.diagnostics) == 257
@@ -70,62 +68,40 @@ def test_zero_extent_keeps_every_diagnostic_and_truncation(record_type: int, act
     )
     assert document.diagnostics[-1].code == "diagnostics_truncated"
     assert document.diagnostics[-1].message == "omitted 5 additional metafile diagnostics"
-    assert context.budget.points == 130
-    assert context.budget.commands == 1
 
 
 @pytest.mark.parametrize("record_type", [2, 3, 4, 5, 6, 85, 86, 87, 88, 89])
 def test_empty_point_records_do_not_validate_unused_transform(record_type: int) -> None:
     """没有实际点被消费时，不提前检查累计变换或生成新诊断。"""
-    context = ReplayContext()
-    document = parse_metafile(build_emf([*_extreme_transform_records(), _poly_record(record_type, [])]), context=context)
+    document = parse_metafile(build_emf([*_extreme_transform_records(), _poly_record(record_type, [])]))
 
     assert not document.commands
     assert not document.diagnostics
     assert not document.partial
-    assert context.budget.points == 0
-    assert context.budget.commands == 0
 
 
 @pytest.mark.parametrize("record_type", [2, 5, 85, 88])
 def test_bezier_warning_keeps_order_before_transform_failure(record_type: int) -> None:
     """BezierTo 先报告点数问题，而普通 Bezier 先映射起点并可能直接失败。"""
-    context = ReplayContext()
     to = record_type in {EmfRecord.POLYBEZIERTO, EmfRecord.POLYBEZIERTO16}
     points = [(index, index) for index in range(4 if to else 5)]
 
     with pytest.raises(MetafileResourceLimitError, match="^metafile cumulative transform exceeds coordinate budget$"):
-        parse_metafile(build_emf([*_extreme_transform_records(), _poly_record(record_type, points)]), context=context)
-
-    diagnostics = context.diagnostics.freeze()
-    assert [item.code for item in diagnostics] == (["invalid_bezier_points"] if to else [])
-    if to:
-        assert diagnostics[0].record_type == record_type
-        assert diagnostics[0].record_index == 4
-        assert diagnostics[0].message == "PolyBezierTo point count is not a multiple of three"
-    assert context.partial is to
-    assert context.budget.points == len(points)
-    assert context.budget.commands == 0
+        parse_metafile(build_emf([*_extreme_transform_records(), _poly_record(record_type, points)]))
 
 
 @pytest.mark.parametrize("record_type", [EmfRecord.POLYBEZIERTO, EmfRecord.POLYBEZIERTO16])
 def test_truncated_bezier_to_never_maps_discarded_points(record_type: int) -> None:
     """不足一组三点的 BezierTo 仅报告点数问题，不触碰被截去点的变换。"""
-    context = ReplayContext()
-    document = parse_metafile(
-        build_emf([*_extreme_transform_records(), _poly_record(record_type, [(1, 1), (2, 2)])]), context=context
-    )
+    document = parse_metafile(build_emf([*_extreme_transform_records(), _poly_record(record_type, [(1, 1), (2, 2)])]))
 
     assert not document.commands
     assert [item.code for item in document.diagnostics] == ["invalid_bezier_points"]
-    assert context.budget.points == 2
-    assert context.budget.commands == 0
 
 
 @pytest.mark.parametrize("record_type", [2, 3, 4, 5, 6, 85, 86, 87, 88, 89])
 def test_every_point_keeps_coordinate_budget(record_type: int) -> None:
     """前几个点合法也不能跳过后续坐标检查，失败仍按原始点数计费。"""
-    context = ReplayContext()
     if record_type in {2, 85}:
         points = [(0, 0), (99, 0), (100, 0), (101, 0)]
     elif record_type in {EmfRecord.POLYBEZIERTO, EmfRecord.POLYBEZIERTO16}:
@@ -135,11 +111,7 @@ def test_every_point_keeps_coordinate_budget(record_type: int) -> None:
     records = [emf_set_world_transform((1e10, 0.0, 0.0, 1.0, 0.0, 0.0)), _poly_record(record_type, points)]
 
     with pytest.raises(MetafileResourceLimitError, match="^metafile coordinate is non-finite or unreasonably large$"):
-        parse_metafile(build_emf(records), context=context)
-
-    assert not context.diagnostics.freeze()
-    assert context.budget.points == len(points)
-    assert context.budget.commands == 0
+        parse_metafile(build_emf(records))
 
 
 @pytest.mark.parametrize("active_path", [False, True])
@@ -197,10 +169,8 @@ def test_multi_polygon_batches_keep_subpath_boundaries(record_type: int) -> None
     layout = "<2h" if record_type >= 85 else "<2i"
     payload = struct.pack("<4iII3I", 1, 2, 9, 10, 3, len(points), 2, 0, 3)
     payload += b"".join(struct.pack(layout, *point) for point in points)
-    context = ReplayContext()
     document = parse_metafile(
         build_emf([emf_set_world_transform((2.0, 1.0, -1.0, 3.0, 5.0, 7.0)), emf_record(record_type, payload)]),
-        context=context,
     )
 
     assert not document.diagnostics
@@ -216,5 +186,3 @@ def test_multi_polygon_batches_keep_subpath_boundaries(record_type: int) -> None
         expected.append(("Z", ()))
     assert [(segment.verb, segment.points) for segment in command.path.segments] == expected
     assert command.fill is close
-    assert context.budget.points == len(points)
-    assert context.budget.commands == 1

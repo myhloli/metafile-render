@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'release/**']
   pull_request:
   workflow_call:
 
@@ -36,8 +36,37 @@ jobs:
           name: review-${{ matrix.os }}
           path: review-artifacts/
 
-  raqm:
-    name: Pillow 13.0 / RAQM regression / Python 3.12
+  rust:
+    name: Standalone Rust library and CLI
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - run: cargo fmt --manifest-path rust/Cargo.toml --all --check
+      - run: cargo clippy --manifest-path rust/Cargo.toml --locked --workspace --all-targets -- -D warnings
+      - run: cargo test --manifest-path rust/Cargo.toml --locked --release -p metafile-render
+      - run: cargo check --manifest-path rust/Cargo.toml --locked -p metafile-render --no-default-features
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Assemble and test the offline Rust SDK
+        run: |
+          cargo fetch --locked --manifest-path rust/Cargo.toml
+          python tools/rust_port/package_sdk.py "$RUNNER_TEMP/sdk"
+          cd "$RUNNER_TEMP"/sdk/metafile-render-sdk-*/
+          sha256sum -c --quiet SHA256SUMS
+          CARGO_HOME="$RUNNER_TEMP/empty" cargo run --manifest-path example/Cargo.toml --offline --locked --release -- example/rectangle.wmf result.svg
+      - uses: actions/upload-artifact@v6
+        with:
+          name: rust-sdk
+          path: ${{ runner.temp }}/sdk/*.tar.gz
+          if-no-files-found: error
+
+  install:
+    name: Python without runtime dependencies
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -45,63 +74,8 @@ jobs:
         with:
           python-version: '3.12'
       - uses: dtolnay/rust-toolchain@stable
-      - run: sudo apt-get update && sudo apt-get install -y libfribidi0 fonts-noto-cjk
-      - run: python -m pip install ".[test]" "pillow==13.0.0"
-      - name: Require real RAQM and CJK fonts
-        run: |
-          python - <<'PY'
-          from PIL import ImageFont, features
-          from metafile_render.fonts.resolve import resolve_font
-          assert features.check("raqm"), "RAQM must be enabled in this regression job"
-          assert features.version("raqm") == "0.11.0"
-          font = ImageFont.truetype("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc", 12)
-          assert font.layout_engine == ImageFont.Layout.RAQM
-          assert "Noto" in resolve_font("Noto Sans CJK SC", 12, 400, False, 134).family
-          print({name: features.version(name) for name in ("raqm", "fribidi", "harfbuzz")})
-          PY
-      - run: python -m pytest -q tests/test_text_layout.py
-      - run: python -m pip check
-
-  minimum:
-    name: Minimum dependencies / Python ${{ matrix.python }} / ${{ matrix.os }}
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - python: '3.11'
-            pillow: '11.0.0'
-            os: ubuntu-latest
-            pyclipper: '1.3.0.post6'
-          - python: '3.13'
-            pillow: '11.0.0'
-            os: ubuntu-latest
-            pyclipper: '1.3.0.post6'
-          - python: '3.14'
-            pillow: '12.0.0'
-            os: ubuntu-latest
-            pyclipper: '1.4.0'
-          - python: '3.11'
-            pillow: '11.0.0'
-            pyclipper: '1.3.0.post6'
-            os: windows-latest
-          - python: '3.13'
-            pillow: '11.0.0'
-            pyclipper: '1.3.0.post6'
-            os: windows-latest
-          - python: '3.14'
-            pillow: '12.0.0'
-            pyclipper: '1.4.0'
-            os: windows-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: ${{ matrix.python }}
-      - run: python -m pip install "pillow==${{ matrix.pillow }}" "pyclipper==${{ matrix.pyclipper }}"
-      - uses: dtolnay/rust-toolchain@stable
-      - run: python -m pip install ".[test]"
-      - run: python -m pytest -q
+      - run: python -m pip install --no-deps .
+      - run: python tools/verify_installation.py --output isolated
       - run: python -m pip check
 
   package:

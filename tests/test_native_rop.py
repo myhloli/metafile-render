@@ -2,12 +2,9 @@
 
 from concurrent.futures import ThreadPoolExecutor
 
-from PIL import Image
 import pytest
 
 from metafile_render import _metafile_points as native
-from metafile_render import _native_points as backend
-from metafile_render.backends import composite
 
 _TRUTH_TABLES = {
     "xor": 0b0110,
@@ -60,24 +57,6 @@ def test_native_rop_empty_and_unequal_lengths(operation: str, destination: bytes
     assert native.bitwise_channel_bytes(destination, source, operation) == _truth_bytes(destination, source, operation)
 
 
-@pytest.mark.parametrize("operation", _TRUTH_TABLES)
-def test_native_rop_keeps_mask_and_hidden_rgba(operation: str, monkeypatch: pytest.MonkeyPatch) -> None:
-    """半透明和全透明像素的全部 RGBA 通道都与逐位参考合成一致。"""
-    pixels = bytes(range(48))
-    destination = Image.frombytes("RGBA", (4, 3), pixels)
-    layer = Image.frombytes("RGBA", (4, 3), bytes(reversed(pixels)))
-    layer.putalpha(Image.frombytes("L", (4, 3), bytes([0, 1, 127, 128, 254, 255] * 2)))
-    reference = destination.copy()
-    composite._paste_bitwise(destination, layer, operation)
-    with monkeypatch.context() as local:
-        local.setattr(composite, "_bitwise_channel_bytes", _truth_bytes)
-        composite._paste_bitwise(reference, layer, operation)
-    assert destination.tobytes() == reference.tobytes()
-    destination.close()
-    reference.close()
-    layer.close()
-
-
 def test_native_rop_releases_only_private_output_to_parallel_calls() -> None:
     """并发调用各自拥有输出缓冲区，输入复用不产生交叉污染。"""
     destination, source = bytes(range(256)) * 1024, bytes(reversed(range(256))) * 1024
@@ -85,13 +64,3 @@ def test_native_rop_releases_only_private_output_to_parallel_calls() -> None:
     with ThreadPoolExecutor(max_workers=4) as pool:
         results = list(pool.map(lambda _: native.bitwise_channel_bytes(destination, source, "xor"), range(12)))
     assert all(result == expected for result in results)
-
-
-def test_rendering_wrapper_records_real_rop_execution() -> None:
-    """执行计数只累计真正完成的原生 ROP 输出，不冒充点列调用。"""
-    before = backend.backend_info()
-    assert composite._bitwise_channel_bytes(b"\xff\x00", b"\x01\x02", "xor") == b"\xfe\x02"
-    after = backend.backend_info()
-    assert after["rop_calls"] == before["rop_calls"] + 1
-    assert after["rop_bytes"] == before["rop_bytes"] + 2
-    assert after["native_calls"] == before["native_calls"]

@@ -1,0 +1,2 @@
+# Keep the original Unicode mapping byte-for-byte, including its whitespace.
+rust/core/fonts/Adobe-Symbol.txt -text whitespace=-blank-at-eol

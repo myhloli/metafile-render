@@ -1,0 +1,654 @@
+{
+  "generated": {
+    "02e7629d4e7c1423f7bfa541c3cb0da1da02839ada2eddff6e15fc1f43fa10cf": {
+      "jpeg": "dec4dab4ddacb751e2e770470801ebfe3b225e2e01803485d58eff70c6b967b6",
+      "png": "f34085ecc6214935668ce295a87a0a30fde9fe6b4c048f6fe2d456faaf9a21d8",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "b951284054ced0c3773cc203c61aea03f8d5556dcdc01d3b6e0c32822fe4a4a9",
+      "webp": "829d9ad89586fe239dc82e8cc88eeb0b2b958a20cda775676150791bac1759d8"
+    },
+    "05e150243b6f5a0b3c0b9613ba04c8f2ccb6504197b98cc4db4a0e223dc1d91d": {
+      "jpeg": "07b7e93ee0642fd66229788d8570d98e9cc40a83739736eba4504969615a5e51",
+      "png": "ad26002c27c4185154d34e124f33f83730d693f8812593790a58769af048f857",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "7a4912f161dd032a1cd5d7895ad7671fac2c8876c45e6a39645df187c334af86",
+      "webp": "15d6922941e992300051ef5a5537836b87f9e9b72f777b5560d99e98cc4d7e70"
+    },
+    "0885a25b3d7584c1877a04e99f9a247b7726f62c6112c62caae51fe571dc5ed9": {
+      "jpeg": "265c9c8b4d724591d702f5e253897978480b6f13a7ebed97608a4d3e4cac929b",
+      "png": "427d292f1de5b0b1fa2455820699ff84134c983bd77b37e2d3f70d73725a0fe9",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "eece437b55345911fd9291c35a41f00664307703c60a1435ff5492585eb7ea89",
+      "webp": "e902fedbcd64a8a9ac50a30d3c722bd348fb208f38b5d868bb721c504dd7474b"
+    },
+    "0cc937979d1a9c12cae88ac46f3251e9c2a771dc7d4e247304272f6313ba8e15": {
+      "jpeg": "7b46cb612b56669849cb599cf706ce2926135a083100f09cb4123947fe2a7c5e",
+      "png": "5492b3f884e39262b2b2133f4e99d7fd4a504598a5674e9e332139f05518aeea",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "f7d0a7cfc0d15fd6bb824b157d504d2fc6b5b41540fe623695e8668f427a049d",
+      "webp": "8d33338b1994e8fc68736bb51eecfef573af372370491eb81e765927058cb759"
+    },
+    "0df814369770e178395773078eec79dd9990886161e375e806324ce8e8055a76": {
+      "jpeg": "b0edf19fa709e436a389fab86266479a46081a911d50e4ff674c630798d64658",
+      "png": "6118fbf0eef577bcb21b8022cca7a10e36f01f3cd272e5c5d82713b434ca24b0",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "636fd48f41a18ddf7fca2bbf3009935a7b5e38c95cf31b131a11a3c77d4aa698",
+      "webp": "02f682b6126a702525cbef256f107d081c5f0393d2a447b3221d548ecf3b7ab8"
+    },
+    "1090e639b82337c64320357af72ce9c4fda39626ccf8d83bc14ec3835647c7e2": {
+      "jpeg": "dec4dab4ddacb751e2e770470801ebfe3b225e2e01803485d58eff70c6b967b6",
+      "png": "f34085ecc6214935668ce295a87a0a30fde9fe6b4c048f6fe2d456faaf9a21d8",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "b951284054ced0c3773cc203c61aea03f8d5556dcdc01d3b6e0c32822fe4a4a9",
+      "webp": "829d9ad89586fe239dc82e8cc88eeb0b2b958a20cda775676150791bac1759d8"
+    },
+    "115e502e8ed7548bd55b3283459f9a7039ec2f612a4177509d80886566334589": {
+      "jpeg": "f6fcbeda63fb84f9bd90e97e388767b7697cf6689cca491a5c5544646bf8210f",
+      "png": "c785490364d5b82bba9d6771d58be782117703de29f0193a4521b2eb04878cad",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "ab9514ff5215a4488094aaa0a1c4de364bea308ff4cafd5d8e97696551a42823",
+      "webp": "6b9df4d81123db81bf0aa2ea6fae61680d772578f30cf8d1092d36feb2510360"
+    },
+    "117fcea498a9575c9d66556b67e6291d8c627a5cdd3911c2847af8f1c90da885": {
+      "jpeg": "bc9438e5f0d929ce7cfe09fea279fbf159cfc97841ce1ebf2f5f821bd64ae54e",
+      "png": "71fc6e8f00ad4e650a8f4d30d56edcb3cab27e7b11fb13cb7003b5b654ff1d11",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "76c71ebc262ca8b6331004610f85441f3ff1d50f0ff6f100ab8e1c125895a581",
+      "webp": "d72a6bc8a83931371e386dbac5e86af164c03cac0f285a8dc934603dcd8b16a7"
+    },
+    "120b54cf80ba4ce11e67c356b6572ec77790d384d677dbfd8261e01e9dab4c76": {
+      "jpeg": "dec4dab4ddacb751e2e770470801ebfe3b225e2e01803485d58eff70c6b967b6",
+      "png": "f34085ecc6214935668ce295a87a0a30fde9fe6b4c048f6fe2d456faaf9a21d8",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "b951284054ced0c3773cc203c61aea03f8d5556dcdc01d3b6e0c32822fe4a4a9",
+      "webp": "829d9ad89586fe239dc82e8cc88eeb0b2b958a20cda775676150791bac1759d8"
+    },
+    "13fb06bfb5214d9d3bff8885b2378f39fa663199f052300b89938d4ebb947b6d": {
+      "jpeg": "dec4dab4ddacb751e2e770470801ebfe3b225e2e01803485d58eff70c6b967b6",
+      "png": "f34085ecc6214935668ce295a87a0a30fde9fe6b4c048f6fe2d456faaf9a21d8",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "b951284054ced0c3773cc203c61aea03f8d5556dcdc01d3b6e0c32822fe4a4a9",
+      "webp": "829d9ad89586fe239dc82e8cc88eeb0b2b958a20cda775676150791bac1759d8"
+    },
+    "14e52936cebdf16e5a6629ce707415c26122fe54af322872a2d25fec618a69ee": {
+      "jpeg": "b775026bd49a8bf92acead2cddcbf1ac6e9e6d6838ede32d713b0320de688af5",
+      "png": "3eb5385d539a30cd29c70c8c17ea0647712407f61fe1a6ecad00d181ffbea291",
+      "reason": "图标下方的字形边缘有抗锯齿差异，嵌入图和标注位置相同。",
+      "svg": "3eb5385d539a30cd29c70c8c17ea0647712407f61fe1a6ecad00d181ffbea291",
+      "webp": "720b8d1c233ea512df8c768dbb856b40bb33c91eaf8688bfe008b6b7bac1adc4"
+    },
+    "1a4309e2c6b87b190cdee6831fb63934ac205b8af8d5e48c6943da8bca7c9cf7": {
+      "jpeg": "dec4dab4ddacb751e2e770470801ebfe3b225e2e01803485d58eff70c6b967b6",
+      "png": "f34085ecc6214935668ce295a87a0a30fde9fe6b4c048f6fe2d456faaf9a21d8",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "b951284054ced0c3773cc203c61aea03f8d5556dcdc01d3b6e0c32822fe4a4a9",
+      "webp": "829d9ad89586fe239dc82e8cc88eeb0b2b958a20cda775676150791bac1759d8"
+    },
+    "24b5ff955c563717612c9fd384f94192099a7603692ea23b24f50441f03d57f3": {
+      "jpeg": "fd21d75affbef0f40933022a5583a28e93ee4be5e515b391446b30e261bbc43d",
+      "png": "99f319ec4cd36ef388484954eeae8c7aa658469bf8dabb8d421f41f0ee7528cd",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "48d7a041146fe1d9855f0a67befe208b97691c04a99703d3ce4954bdebdb5f9d",
+      "webp": "a39c4be3e03eb3a0019d61c97a16b9431ca1e657e57a381750ddd3e38b620aba"
+    },
+    "26e14c1e0358f30b8c8bae770ea8a484c84531d4836367bc163b198bec98cc33": {
+      "jpeg": "dec4dab4ddacb751e2e770470801ebfe3b225e2e01803485d58eff70c6b967b6",
+      "png": "f34085ecc6214935668ce295a87a0a30fde9fe6b4c048f6fe2d456faaf9a21d8",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "b951284054ced0c3773cc203c61aea03f8d5556dcdc01d3b6e0c32822fe4a4a9",
+      "webp": "829d9ad89586fe239dc82e8cc88eeb0b2b958a20cda775676150791bac1759d8"
+    },
+    "28375a23dd4ff8b59db72fc2ad59889ea473464cffa40a607647f6f745df55e3": {
+      "jpeg": "dec4dab4ddacb751e2e770470801ebfe3b225e2e01803485d58eff70c6b967b6",
+      "png": "f34085ecc6214935668ce295a87a0a30fde9fe6b4c048f6fe2d456faaf9a21d8",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "b951284054ced0c3773cc203c61aea03f8d5556dcdc01d3b6e0c32822fe4a4a9",
+      "webp": "829d9ad89586fe239dc82e8cc88eeb0b2b958a20cda775676150791bac1759d8"
+    },
+    "29e15bf174162839cbba41fe65dfdf3d299ed1b58e988e25332cacfe5cb47613": {
+      "jpeg": "07b7e93ee0642fd66229788d8570d98e9cc40a83739736eba4504969615a5e51",
+      "png": "ad26002c27c4185154d34e124f33f83730d693f8812593790a58769af048f857",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "7a4912f161dd032a1cd5d7895ad7671fac2c8876c45e6a39645df187c334af86",
+      "webp": "15d6922941e992300051ef5a5537836b87f9e9b72f777b5560d99e98cc4d7e70"
+    },
+    "2ebbf84e360bf3dbb9f236735bfcd62a56a688531007f2da6867f6590c732638": {
+      "jpeg": "5c67ca49271c25069c8c45b18cc72a2af6c7b388024e7cfc5a6902509f3f681a",
+      "png": "7e4bf8e426915256e51a143c883bc7c92cfb396e18124fffc838331d0d910f49",
+      "reason": "两侧均含基线缺字或字形替换，字形边缘有微小差异，未新增缺字。",
+      "svg": "354256ded188abc74a77a061c9fbead4318f5a3b466f5a4fd5a06c594d21e88b",
+      "webp": "7e4bf8e426915256e51a143c883bc7c92cfb396e18124fffc838331d0d910f49"
+    },
+    "32010823055dad275c408217b067377822ec0f6304b2b6362145b6eea18a33b4": {
+      "jpeg": "4ae96161be49645d2d19cd52c1d5e9af541eeb672301133c48d73ea17d0cfa27",
+      "png": "5c264ca96fce90ff8d9b6231bbd4217b9202bafba12b6716b92afa5a25469d57",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "e6f892b98110e060087c82f92ce8034bc0a70b70f0e6a4607eb802fa80ec0521",
+      "webp": "c4e3ee77f89e4cb9b57700068b73300c107b611e4c3677ec9600d56905343071"
+    },
+    "38388800cf5e7b557d9f81938f775710a26b980707c2c2408a0e349ae0985fee": {
+      "jpeg": "3563e5ac2ea513c99ca4a62fd8b7f91da679b2b913680a3ac284ec91dd9fa86a",
+      "png": "5601b21377dc571f0a6aef165450d8f368427607f7f6570c85c6afa372612d91",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "430c195644135a739d3c1f585a7014efb309ba430c31a46620fc28dad1a8d86a",
+      "webp": "a69fafc44888f5a72e8a3177df638f93aadf3bd1e7363de0259e9d5cf1c9a969"
+    },
+    "3ad56482467ecf3f69cf44bab9690838c1c8f6a9d3f360e16e45372ed25c3991": {
+      "jpeg": "092b5254deb296d6c372e4e723d391a52c56a50139ef0d7f6b107142c5d5de26",
+      "png": "6e4b1ad2596fa06fbd691fb95c8c27492ee3a6d80c76fb3c3e291e2a6babb1a0",
+      "reason": "退化共线子路径的斜边覆盖率有差异，端点和子路径结构一致。",
+      "webp": "6e4b1ad2596fa06fbd691fb95c8c27492ee3a6d80c76fb3c3e291e2a6babb1a0"
+    },
+    "4ad43083f6df227a53699109f006c14495d484a264ef62fa1dc000c083a979be": {
+      "jpeg": "dec4dab4ddacb751e2e770470801ebfe3b225e2e01803485d58eff70c6b967b6",
+      "png": "f34085ecc6214935668ce295a87a0a30fde9fe6b4c048f6fe2d456faaf9a21d8",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "b951284054ced0c3773cc203c61aea03f8d5556dcdc01d3b6e0c32822fe4a4a9",
+      "webp": "829d9ad89586fe239dc82e8cc88eeb0b2b958a20cda775676150791bac1759d8"
+    },
+    "4d5beb7d7d797b1e3c715b1941d7d637213ff305bfdcb37a9b80da31e15ac484": {
+      "jpeg": "a66fa11ec1112f893c70fc0cc0bdb50428edb24e1edd5464d0526006c7bde971",
+      "png": "ec112bef7ac426083937309c0bb738eb2385e937f6a38730f211c5c1ee3e6a23",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "8729585052e51cd72a42f397953a18b3b4b4ada86a09b2396475d3af6994a3c6"
+    },
+    "51de84a6ec667f25d5e68673fc73b317bf120c7150f6e1cfe58ce0bb3e428f0c": {
+      "jpeg": "c6b16024ee574398b7a07b3d5a939cbceb6dcc2facfe18b10f336e363e04bdc4",
+      "png": "e8531bede1840ffbfcf1e1060375c276e91bff56a83a7a227f32d303e1c5f1cb",
+      "reason": "缺失字体的替代字形与背景边缘覆盖率有差异，替换诊断与文字位置一致。",
+      "svg": "d3ee09f027a7eedefdbb67fe0c98dbd47ab8bb7e39826d7176fce72de0283e28",
+      "webp": "8ce5d2e7e8203062f01b4f830ff00e318a0b94bdc31052cf4e074e87433f4bbc"
+    },
+    "52b92c663512e203b1d02bfeb15e34641203fd70ac03cb94dbe8cac7a43c21fe": {
+      "jpeg": "dec4dab4ddacb751e2e770470801ebfe3b225e2e01803485d58eff70c6b967b6",
+      "png": "f34085ecc6214935668ce295a87a0a30fde9fe6b4c048f6fe2d456faaf9a21d8",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "b951284054ced0c3773cc203c61aea03f8d5556dcdc01d3b6e0c32822fe4a4a9",
+      "webp": "829d9ad89586fe239dc82e8cc88eeb0b2b958a20cda775676150791bac1759d8"
+    },
+    "55fa92f18a0cc36c2618216cf11f08f8d6a8bb0c165fb137bc6899054b4524c1": {
+      "jpeg": "05b37db038cfd7f3979907bebf7c9412796912892b452bbc19908d64c3ef7943",
+      "png": "b5996bfaaeeea77e338d5f32b186c5b83d6af3e18efac6437ed2730611d62929",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "56f87dd783543177823eeccfe9aac64ff3181c26c2c13846168e734035a4bdb2",
+      "webp": "1dacffcf9cf450c653a1b445a7a0dfb7c320a43801e5b8b48437e7a0f78b9bc1"
+    },
+    "567fc2b362ab26dcd35f956dcc1565f1685827e7944156302d4d803deba4386d": {
+      "jpeg": "07b7e93ee0642fd66229788d8570d98e9cc40a83739736eba4504969615a5e51",
+      "png": "ad26002c27c4185154d34e124f33f83730d693f8812593790a58769af048f857",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "7a4912f161dd032a1cd5d7895ad7671fac2c8876c45e6a39645df187c334af86",
+      "webp": "15d6922941e992300051ef5a5537836b87f9e9b72f777b5560d99e98cc4d7e70"
+    },
+    "5a69300b3bbb7118e62c36c89e5ca3fd08592394ce89bae610bed337e26b77e2": {
+      "jpeg": "dec4dab4ddacb751e2e770470801ebfe3b225e2e01803485d58eff70c6b967b6",
+      "png": "f34085ecc6214935668ce295a87a0a30fde9fe6b4c048f6fe2d456faaf9a21d8",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "b951284054ced0c3773cc203c61aea03f8d5556dcdc01d3b6e0c32822fe4a4a9",
+      "webp": "829d9ad89586fe239dc82e8cc88eeb0b2b958a20cda775676150791bac1759d8"
+    },
+    "5feaf7b1426833d136fc987756bfcd23e54bb5811ff1b6c337a0987496c41dc3": {
+      "jpeg": "dec4dab4ddacb751e2e770470801ebfe3b225e2e01803485d58eff70c6b967b6",
+      "png": "f34085ecc6214935668ce295a87a0a30fde9fe6b4c048f6fe2d456faaf9a21d8",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "b951284054ced0c3773cc203c61aea03f8d5556dcdc01d3b6e0c32822fe4a4a9",
+      "webp": "829d9ad89586fe239dc82e8cc88eeb0b2b958a20cda775676150791bac1759d8"
+    },
+    "6977a1be0f11b5efc7d2941b2964e6fd7524cfc8020b7f76a74a9d1a36324bfd": {
+      "jpeg": "07b7e93ee0642fd66229788d8570d98e9cc40a83739736eba4504969615a5e51",
+      "png": "ad26002c27c4185154d34e124f33f83730d693f8812593790a58769af048f857",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "7a4912f161dd032a1cd5d7895ad7671fac2c8876c45e6a39645df187c334af86",
+      "webp": "15d6922941e992300051ef5a5537836b87f9e9b72f777b5560d99e98cc4d7e70"
+    },
+    "70f120bc9db766da1d11325a09388740d2a920ae6e405e3879daf8b2b79e9a1a": {
+      "jpeg": "07b7e93ee0642fd66229788d8570d98e9cc40a83739736eba4504969615a5e51",
+      "png": "ad26002c27c4185154d34e124f33f83730d693f8812593790a58769af048f857",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "7a4912f161dd032a1cd5d7895ad7671fac2c8876c45e6a39645df187c334af86",
+      "webp": "15d6922941e992300051ef5a5537836b87f9e9b72f777b5560d99e98cc4d7e70"
+    },
+    "731bd283228a720d7f4542957c7da0a96907a4a081c8e32be8414bb2c1634367": {
+      "jpeg": "092b5254deb296d6c372e4e723d391a52c56a50139ef0d7f6b107142c5d5de26",
+      "png": "6e4b1ad2596fa06fbd691fb95c8c27492ee3a6d80c76fb3c3e291e2a6babb1a0",
+      "reason": "退化共线子路径的斜边覆盖率有差异，端点和子路径结构一致。",
+      "webp": "6e4b1ad2596fa06fbd691fb95c8c27492ee3a6d80c76fb3c3e291e2a6babb1a0"
+    },
+    "744d887f86ee70f62d090e2d5d2fc53ec4fe42a398176b0c50b8e603b67fb559": {
+      "jpeg": "88e688ff7c6a944074e784f320cee4bfede16383974097d3348e814d0dd4c61f",
+      "png": "e96e2ccf607bbc97bd81fcafc4d971370c2fe141088e5e10649155ec5643517d",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "e96e2ccf607bbc97bd81fcafc4d971370c2fe141088e5e10649155ec5643517d",
+      "webp": "d86979335cd7b13349cd25fb8b522045bf9857d254e83e60e50c2142285594f4"
+    },
+    "77b5456384ec40c9215d2394698c34b0bdbe81e18c1baee0eebb76f448946c5c": {
+      "jpeg": "dec4dab4ddacb751e2e770470801ebfe3b225e2e01803485d58eff70c6b967b6",
+      "png": "f34085ecc6214935668ce295a87a0a30fde9fe6b4c048f6fe2d456faaf9a21d8",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "b951284054ced0c3773cc203c61aea03f8d5556dcdc01d3b6e0c32822fe4a4a9",
+      "webp": "829d9ad89586fe239dc82e8cc88eeb0b2b958a20cda775676150791bac1759d8"
+    },
+    "7e4b0f76df267fe7e4b600cce05739f59f6a79fed265c681d016139b887fa259": {
+      "jpeg": "07b7e93ee0642fd66229788d8570d98e9cc40a83739736eba4504969615a5e51",
+      "png": "ad26002c27c4185154d34e124f33f83730d693f8812593790a58769af048f857",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "7a4912f161dd032a1cd5d7895ad7671fac2c8876c45e6a39645df187c334af86",
+      "webp": "15d6922941e992300051ef5a5537836b87f9e9b72f777b5560d99e98cc4d7e70"
+    },
+    "7f976582a6d94fe56b65ce6d3bef5ab5746a6f652718979b1325a31c5a2b4e5d": {
+      "jpeg": "33b8a77f8832be6624d140536326eb8d909f6cf4d669e4c5b86bbbb4be41dde0",
+      "png": "f1242ef40c20e716a974f20e9695a324677028b5a64c4e54833c3db12032ce8b",
+      "reason": "图标下方的字形边缘有抗锯齿差异，嵌入图和标注位置相同。",
+      "svg": "f1242ef40c20e716a974f20e9695a324677028b5a64c4e54833c3db12032ce8b",
+      "webp": "c1c80bea3c88df2cbb3fe1480e7269715865a254bdbd51dde17b1be43a831cda"
+    },
+    "7fdcf7d07d5129b4e145ba6370f4e70735522db4b2fe03c3426e965829a07a5a": {
+      "jpeg": "40ceb1556f421b6dd00ca33410e1fcb23fae644e2ccf9e24ec402c1376dd9742",
+      "png": "fbdfd505f88572f47313e0db7db149ecdf68c5a6475cf34aebeea8d9b030478e",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "650c5d0b3c3278d93a35c64fbed5ee592afaf2082558c97faf02f9a0657a62e5",
+      "webp": "fbdfd505f88572f47313e0db7db149ecdf68c5a6475cf34aebeea8d9b030478e"
+    },
+    "866a1e0dd565308e7c31c38bdba79064bdd9b7e3470fe23ede970ea62263ae80": {
+      "png": "30f6b35c6fb363e17e6ebb2c1fa6708d9e93c9bdfdfa1f32c122d4a5b2d9d0c3",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "c5f3d0cf3da420cd1709db43d355d903161131c73d0e40cc7898b37bad78628f"
+    },
+    "87b75aeb6d5f71f056928a880071e424e833ba9778722814e93d3fec2e51ae2a": {
+      "jpeg": "2542100bd512e73e7b8bba9c991fdfd16f6bfc57e0e4900e24a793ca334341ff",
+      "png": "9db9fc6ad73610e68715b44986f36e13fff287d1c4dd2bb8b9f8ee99beb6a793",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "011d79acb8bb8fa46dab39ada691c40e6f9c0d9413223c0ad5d48918a3715e29",
+      "webp": "60f47cc5236c70238c061043114cccb6e531da26ee32c62ce870b2609ddcb338"
+    },
+    "8c8edaf87de16073c31713a0fea6ba4f9968ee92a6f12423263f9892507e294f": {
+      "jpeg": "07b7e93ee0642fd66229788d8570d98e9cc40a83739736eba4504969615a5e51",
+      "png": "ad26002c27c4185154d34e124f33f83730d693f8812593790a58769af048f857",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "7a4912f161dd032a1cd5d7895ad7671fac2c8876c45e6a39645df187c334af86",
+      "webp": "15d6922941e992300051ef5a5537836b87f9e9b72f777b5560d99e98cc4d7e70"
+    },
+    "90768fcd3a3617ca49a51573fa944d2e1fd1b2965b81636cb37cb5ebdbe82f25": {
+      "jpeg": "9660b7b8a9946012119174ea7b29875bf9773e5264aafab2b45e6053ef8eed23",
+      "png": "e3199f863d9fcc08edf78fcfadeafe188c87c06b5a6b79924ffd6c12e42bb0e7",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "10280e259f2d779aa2ba4bb945d029c4b9c83cc266d50be864dfd1bf2b2cccff"
+    },
+    "92d43319c22cd318e1ee04b7a523f9e9d423d9778569093c397b150f53177928": {
+      "jpeg": "dec4dab4ddacb751e2e770470801ebfe3b225e2e01803485d58eff70c6b967b6",
+      "png": "f34085ecc6214935668ce295a87a0a30fde9fe6b4c048f6fe2d456faaf9a21d8",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "b951284054ced0c3773cc203c61aea03f8d5556dcdc01d3b6e0c32822fe4a4a9",
+      "webp": "829d9ad89586fe239dc82e8cc88eeb0b2b958a20cda775676150791bac1759d8"
+    },
+    "9447505cb513a193011bbd04aecaea5186622b73bdfeafbef9a0a66ed711384e": {
+      "jpeg": "bf76ffa69d27b1e57bf107914390970f46412eced19db84c8b27852df534a2b6",
+      "png": "ecee6bcb4c04b9a095f0f867d372781f4bd97065b51eccc43e6aa165b97f1770",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "380fa4e5d83261cc6d17e1e6e165e666674802691d1d3f6d9ea166f09dd21e5d",
+      "webp": "ecee6bcb4c04b9a095f0f867d372781f4bd97065b51eccc43e6aa165b97f1770"
+    },
+    "99b120adba37c825c49cd089716ea66ddf35d035fc4412fdd12f5f285e6d07f1": {
+      "jpeg": "e2d6d03a4d4a351af2ff892c50c28f996767bf53abc77eb94c21110624040d27",
+      "png": "7a29f607f5428a44c3eb267db16c96a2bd9a109650a7228781066d2301223915",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "782bd966fa6457ff50960e7d2c49bb5ab282dbdf40c54e50734e90072d0dc66d",
+      "webp": "c3100f21f40b0a36160ae518f299a574ef1dd499e5dcc88162682e6005109b5f"
+    },
+    "9b4b02dad95d29e2b919070e2bd37abbeaf635d9ae482db86b98d8384d36b3e1": {
+      "jpeg": "7c8573140a2e1278d6605f6f0337841f51f44793e8efefb6f9626b85a723316a",
+      "png": "d19b5de0ee15e929269322bbba522eff3f40ee73eaca662e49f9353ab174f9e1",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "b7e13feb2388e5577e843e7ece52240995a71c2be308f55e65ec786c94f97a62",
+      "webp": "ff1c776eb0b83168dd0c455ef850002e106a695abef1edfabbd3adf6b8e5b53c"
+    },
+    "9cc7828f37980b745f97de9349b30b1a486a56605a5c534cfe5df51509b915a5": {
+      "jpeg": "3bd0fe5919c46bf89e261648af623960458faaf3190ad818509084b2d55ed3a0",
+      "png": "8f4e605f8a6bdb3ddef61a166db288ea73c5c361994d24f4270b304695ac68b1",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "59259afdc41a356309547af6cd0d4d9826184732c44853c0ebcc90e0c8a3045f",
+      "webp": "8f4e605f8a6bdb3ddef61a166db288ea73c5c361994d24f4270b304695ac68b1"
+    },
+    "9d45ea2467bac66f4528b8a59048948ed6aaafdf0796f7fbe7d189f1d42ebd84": {
+      "jpeg": "693ad325e2560ab3a14b572354a8528ea95d99f8180fb3a8486d7a9a38382b41",
+      "png": "0d1f19e69211cae179db3b4f94c8cef80bcf316954bcc655103daf60d78b3959",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "b70815c7bc99a736606e05293caf1c7b097d1e82096268ff88a17e86750533a4",
+      "webp": "f0ec5b1fe454ebaf1511203767f6bbcb40dfcde6b88a3aa7aedf5f9b279e52ec"
+    },
+    "9e3ca0c26be55a7e95a410d8f66f3e59ee62fd1f6b07ebbf8bab5d95b7aabdd8": {
+      "jpeg": "07b7e93ee0642fd66229788d8570d98e9cc40a83739736eba4504969615a5e51",
+      "png": "ad26002c27c4185154d34e124f33f83730d693f8812593790a58769af048f857",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "7a4912f161dd032a1cd5d7895ad7671fac2c8876c45e6a39645df187c334af86",
+      "webp": "15d6922941e992300051ef5a5537836b87f9e9b72f777b5560d99e98cc4d7e70"
+    },
+    "9eed4edf678ca4bed41eb5dffff4dd1622e0a77f79ef022d54dc589ed01e09ab": {
+      "jpeg": "dec4dab4ddacb751e2e770470801ebfe3b225e2e01803485d58eff70c6b967b6",
+      "png": "f34085ecc6214935668ce295a87a0a30fde9fe6b4c048f6fe2d456faaf9a21d8",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "b951284054ced0c3773cc203c61aea03f8d5556dcdc01d3b6e0c32822fe4a4a9",
+      "webp": "829d9ad89586fe239dc82e8cc88eeb0b2b958a20cda775676150791bac1759d8"
+    },
+    "a3fb6df4b56d4c3d3f773c18a741fbab10b66d260028ca9be1cba1586cff0aad": {
+      "jpeg": "8027b708df2d7c89a43eb307f64afab1f09aa7c4d7f07447da872ae137f914da",
+      "png": "932d5c67c3cea619695817dc47992abf348649edc1b151a2e9d0089c1f03d972",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "08e2b20184575a50b686effe14f7f4c556d68167b628efbd802ee0cbf1a5f77d",
+      "webp": "aae6a44fb95181e862fea67a2d3b436d549d7a27ba7c73bc69290b60d71a8811"
+    },
+    "a78215370f271d23945e03b92c07d4cdc385dbfbb584d66ae9f006ba0582f655": {
+      "jpeg": "0f1d9bca266a1514dae6405a08f584f8ba95cd84ffd3558e8477d54c3338df1d",
+      "png": "b2ed9166ba4eeca691c4a3f3a21e38411f6d66dd96581f2892972c996be397f0",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "8f4a4a8b1f18c471c059bbd237648b56b224cf228582132b4d36a5f323f5109e",
+      "webp": "e4516032dbb5f2eb515e2fa69b6cf3e99f6a2669c8a6fd5d4ef913741bc78d8a"
+    },
+    "a81801703eca60d1019468eadad168b5952679829e5e1899e9986701d870a973": {
+      "jpeg": "b6f82dfc1799bfaaaf87d024346fa8451f6ce11fdaed2b98f65c7e9947c2185f",
+      "png": "b642d6eb701ae1a5dde063d71a4ebcede6e81df9dc8a0a34d69690e84c0f3214",
+      "reason": "两侧均含基线缺字或字形替换，字形边缘有微小差异，未新增缺字。",
+      "svg": "21e526486ced19fef4ad22617176c83839ce8b2f216d6c96607b294c47325bbf",
+      "webp": "1758af20ff86e74860b4c613440aca4807bcd90c4336959acfecd9b3509be5b3"
+    },
+    "a9412db6919153c640276069c2ec3889f99a493b0c83be100b747a2a993beec3": {
+      "jpeg": "6ea8f2a8ccd83e74eecf4c9d9418a11038ad94d19e8e5c2ff140b6b56b5af761",
+      "png": "89a2a33715f5d1fd0c04ba1bc8c2ac13ed1d630a5dbe60314b23c63baa07c67b",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "0266b3aa224939b101dc3ed0c1a35515ac74cd6690cad110b63bee5f653337da",
+      "webp": "c395a8c1244c92de6fd6269fae4ea95a638b13dc9977630cd13c60ef3e26c935"
+    },
+    "a969b85cf2213d495c56170080cea28689cf01f156d30f80d2a2d4443f1c6dcd": {
+      "jpeg": "dec4dab4ddacb751e2e770470801ebfe3b225e2e01803485d58eff70c6b967b6",
+      "png": "f34085ecc6214935668ce295a87a0a30fde9fe6b4c048f6fe2d456faaf9a21d8",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "b951284054ced0c3773cc203c61aea03f8d5556dcdc01d3b6e0c32822fe4a4a9",
+      "webp": "829d9ad89586fe239dc82e8cc88eeb0b2b958a20cda775676150791bac1759d8"
+    },
+    "ad8a9c03b342e620b47ec0f6487f8e31ef9b49898bf6a5aab68a1e7101a5d2e6": {
+      "jpeg": "fb9fdae97f21820e62ddc66ac2bbd018371c4086ccc50cb05a94b750dcbf73ef",
+      "png": "992c9173fa6daf03b3446b8263b8285e7f3137725237f44fc9d3abd73bebadeb",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "967c740007dfaf4d74f0531c5e771ada946b563fe70743e624983b6518799f00",
+      "webp": "1b0b38d1d20d9f6d4d51110f15e1e8a5f7ab3eddc5cec20df495b5ddeea8f98c"
+    },
+    "adb698a7b86c2b435040fa64d3c90cd6f2468c21286a73ec4dd10c9f8a245748": {
+      "jpeg": "1f41526865cd290b859dbb109b4bb34b620450fd9a5f1ab245ef6c9192347f73",
+      "png": "48bbfb7afea616cb697767c4b9298839a90a99851593440f7be22ec1e34782c7",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "590614c0cbf0fe9e58173c34b9fec869c497d211e936f6567cfcc9aee2730828",
+      "webp": "48bbfb7afea616cb697767c4b9298839a90a99851593440f7be22ec1e34782c7"
+    },
+    "b6f2bdadf559fc68b3f7bd2be64d670c38f3a5e776a95d2f43c2b5b24deacd33": {
+      "jpeg": "dec4dab4ddacb751e2e770470801ebfe3b225e2e01803485d58eff70c6b967b6",
+      "png": "f34085ecc6214935668ce295a87a0a30fde9fe6b4c048f6fe2d456faaf9a21d8",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "b951284054ced0c3773cc203c61aea03f8d5556dcdc01d3b6e0c32822fe4a4a9",
+      "webp": "829d9ad89586fe239dc82e8cc88eeb0b2b958a20cda775676150791bac1759d8"
+    },
+    "b8a3259445773f2eb0ba8c250c37300869ac4eae16331ed8959356e9a531a2a7": {
+      "jpeg": "dec4dab4ddacb751e2e770470801ebfe3b225e2e01803485d58eff70c6b967b6",
+      "png": "f34085ecc6214935668ce295a87a0a30fde9fe6b4c048f6fe2d456faaf9a21d8",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "b951284054ced0c3773cc203c61aea03f8d5556dcdc01d3b6e0c32822fe4a4a9",
+      "webp": "829d9ad89586fe239dc82e8cc88eeb0b2b958a20cda775676150791bac1759d8"
+    },
+    "bea4822d5cbfb409db858d82f8392b6844c4455675e867fe65be6b4a80364d24": {
+      "jpeg": "07b7e93ee0642fd66229788d8570d98e9cc40a83739736eba4504969615a5e51",
+      "png": "ad26002c27c4185154d34e124f33f83730d693f8812593790a58769af048f857",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "7a4912f161dd032a1cd5d7895ad7671fac2c8876c45e6a39645df187c334af86",
+      "webp": "15d6922941e992300051ef5a5537836b87f9e9b72f777b5560d99e98cc4d7e70"
+    },
+    "bf5e2e0709cac1214a535851e9dcc12ce1580314f689ad9a17086046f59cf8a4": {
+      "jpeg": "c5b4e7aeb7e64d1d7f0b5df538665148b162827dca2130aa63800c7023ec333d",
+      "png": "6a0ab29b2bf2d9bc1c28c674b5bf4fa85a73a7f2b568335372f66c7a33977ced",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "22f3ff37a1928e7b5cbb00ba14bd5deb5194c85c803d1d81525be6eaec6a06eb",
+      "webp": "f4bfb0849d09a307c61bc5bfeab28ac8fd6102a93c50f2a17112349c8fe3cf05"
+    },
+    "c03bd141546baaa424f768ccd9501158465015141d1dbb04892c3ba22d5e1cfb": {
+      "jpeg": "07b7e93ee0642fd66229788d8570d98e9cc40a83739736eba4504969615a5e51",
+      "png": "ad26002c27c4185154d34e124f33f83730d693f8812593790a58769af048f857",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "7a4912f161dd032a1cd5d7895ad7671fac2c8876c45e6a39645df187c334af86",
+      "webp": "15d6922941e992300051ef5a5537836b87f9e9b72f777b5560d99e98cc4d7e70"
+    },
+    "c062d9a66b898abfc9fdfc06965b37ccbb0666d8a81b4a2fbf55dc4ff1202f7f": {
+      "jpeg": "dec4dab4ddacb751e2e770470801ebfe3b225e2e01803485d58eff70c6b967b6",
+      "png": "f34085ecc6214935668ce295a87a0a30fde9fe6b4c048f6fe2d456faaf9a21d8",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "b951284054ced0c3773cc203c61aea03f8d5556dcdc01d3b6e0c32822fe4a4a9",
+      "webp": "829d9ad89586fe239dc82e8cc88eeb0b2b958a20cda775676150791bac1759d8"
+    },
+    "c13d952a487dc499f3cbb94d4008ab3522eae6871716f574e7618613f17cbec3": {
+      "jpeg": "1f41526865cd290b859dbb109b4bb34b620450fd9a5f1ab245ef6c9192347f73",
+      "png": "48bbfb7afea616cb697767c4b9298839a90a99851593440f7be22ec1e34782c7",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "590614c0cbf0fe9e58173c34b9fec869c497d211e936f6567cfcc9aee2730828",
+      "webp": "48bbfb7afea616cb697767c4b9298839a90a99851593440f7be22ec1e34782c7"
+    },
+    "c489f6f4245939613323402741521330b81cf273b64c65348c3a266dffb12f85": {
+      "jpeg": "07b7e93ee0642fd66229788d8570d98e9cc40a83739736eba4504969615a5e51",
+      "png": "ad26002c27c4185154d34e124f33f83730d693f8812593790a58769af048f857",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "7a4912f161dd032a1cd5d7895ad7671fac2c8876c45e6a39645df187c334af86",
+      "webp": "15d6922941e992300051ef5a5537836b87f9e9b72f777b5560d99e98cc4d7e70"
+    },
+    "c85393afac73d767b8876a07764f09c2e393a1cfb704a635415f9b94136a5c63": {
+      "jpeg": "ca9ea12044757082ba6284a232ca142ba1fdf13862cf2e60de5ed1db2a84b3ca",
+      "png": "ddd4ce6e58ae2c43d66161bb64c2402cdc427d42946aa162db3e165ffc18c851",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "b2a661d5e4b676187f7c3f6afeb52b61519c4237e4ee0de9e6fc4c3712ae8d38",
+      "webp": "5ee234c2abe496a7525942d8171b9ab48a9763f66c6016178084aed0ec6433b0"
+    },
+    "cb07fe193703f387118059369bc238ce11c7e15ddc2c02276ffcdff3a2b254fd": {
+      "jpeg": "9660b7b8a9946012119174ea7b29875bf9773e5264aafab2b45e6053ef8eed23",
+      "png": "e3199f863d9fcc08edf78fcfadeafe188c87c06b5a6b79924ffd6c12e42bb0e7",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "10280e259f2d779aa2ba4bb945d029c4b9c83cc266d50be864dfd1bf2b2cccff"
+    },
+    "cbfa051aa5f1ec1993f0ce056f67112ce4af3a8c3ac6fccfc219399ed6dc625d": {
+      "jpeg": "a834369eb24c560153aaf8d565455c1fd763150a48aac9be8d50bfe065588b7d",
+      "png": "13cb938b8befd0ef79b6b798fd76b8b729aa16ace42f92a6642f7cdd28bcf26e",
+      "reason": "图标下方的字形边缘有抗锯齿差异，嵌入图和标注位置相同。",
+      "svg": "13cb938b8befd0ef79b6b798fd76b8b729aa16ace42f92a6642f7cdd28bcf26e",
+      "webp": "3d928218a58b63247040f5630f0c8dffe2d2f88b1c5a3e60ffcb51a5bc3f6650"
+    },
+    "d153564801aa49b522acd712ebe42d5c853ede0fb4085642150ddac864c100ce": {
+      "jpeg": "07b7e93ee0642fd66229788d8570d98e9cc40a83739736eba4504969615a5e51",
+      "png": "ad26002c27c4185154d34e124f33f83730d693f8812593790a58769af048f857",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "7a4912f161dd032a1cd5d7895ad7671fac2c8876c45e6a39645df187c334af86",
+      "webp": "15d6922941e992300051ef5a5537836b87f9e9b72f777b5560d99e98cc4d7e70"
+    },
+    "d53ae91cdde4988685195822ce932908dae846395e2c7c640c25212f89100000": {
+      "jpeg": "07b7e93ee0642fd66229788d8570d98e9cc40a83739736eba4504969615a5e51",
+      "png": "ad26002c27c4185154d34e124f33f83730d693f8812593790a58769af048f857",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "7a4912f161dd032a1cd5d7895ad7671fac2c8876c45e6a39645df187c334af86",
+      "webp": "15d6922941e992300051ef5a5537836b87f9e9b72f777b5560d99e98cc4d7e70"
+    },
+    "d5b03b544812fd19047e63404993aac9a137fcab915244430c3e6234c48a15bb": {
+      "jpeg": "fd21d75affbef0f40933022a5583a28e93ee4be5e515b391446b30e261bbc43d",
+      "png": "99f319ec4cd36ef388484954eeae8c7aa658469bf8dabb8d421f41f0ee7528cd",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "48d7a041146fe1d9855f0a67befe208b97691c04a99703d3ce4954bdebdb5f9d",
+      "webp": "a39c4be3e03eb3a0019d61c97a16b9431ca1e657e57a381750ddd3e38b620aba"
+    },
+    "de4f92fb25acda1210f82c069590df74ab381e7191a1b207cd37459ff227a082": {
+      "jpeg": "dec4dab4ddacb751e2e770470801ebfe3b225e2e01803485d58eff70c6b967b6",
+      "png": "f34085ecc6214935668ce295a87a0a30fde9fe6b4c048f6fe2d456faaf9a21d8",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "b951284054ced0c3773cc203c61aea03f8d5556dcdc01d3b6e0c32822fe4a4a9",
+      "webp": "829d9ad89586fe239dc82e8cc88eeb0b2b958a20cda775676150791bac1759d8"
+    },
+    "eddc914136c3dbda40c5131294ecfc838d9a2e90927d48d1b98866fcaf2d90e2": {
+      "jpeg": "dec4dab4ddacb751e2e770470801ebfe3b225e2e01803485d58eff70c6b967b6",
+      "png": "f34085ecc6214935668ce295a87a0a30fde9fe6b4c048f6fe2d456faaf9a21d8",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "b951284054ced0c3773cc203c61aea03f8d5556dcdc01d3b6e0c32822fe4a4a9",
+      "webp": "829d9ad89586fe239dc82e8cc88eeb0b2b958a20cda775676150791bac1759d8"
+    },
+    "f29caecc061f3efccf90e803026717df29b17db0cc92353ae8a3c2dd4a618297": {
+      "jpeg": "dec4dab4ddacb751e2e770470801ebfe3b225e2e01803485d58eff70c6b967b6",
+      "png": "f34085ecc6214935668ce295a87a0a30fde9fe6b4c048f6fe2d456faaf9a21d8",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "b951284054ced0c3773cc203c61aea03f8d5556dcdc01d3b6e0c32822fe4a4a9",
+      "webp": "829d9ad89586fe239dc82e8cc88eeb0b2b958a20cda775676150791bac1759d8"
+    },
+    "f3c3aa9447ed1d3cb63ebca73b13ec31af05fa5d170a20bd755df2824d036896": {
+      "jpeg": "35327e8e8cbcd36c924c46bc35baf58f60eaad95815287e5843d58be8321c479",
+      "png": "2189992b746de1667f2afdb4922469601f599fdd60b48c75fb3a0c9987e74944",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "5a2386c7dd9b4f4ceef50a6a55fa3da2451c3b562c73a554eba5021836441d61",
+      "webp": "5f3cfc9477aaaeba3f087e2927e2491831940db26bb4fff9ae6b677b97316fd3"
+    },
+    "f3edfe5d4a5942c2056398e73982f9a8e5a957676d57b5c4919a900b1770e82e": {
+      "jpeg": "8dbdf56014707a24ec64f62f72465004ed6ef71cfde9ddb974c7e61fc4880357",
+      "png": "ff33bb9d8f89cbe764c3580886642a53075ce0e02d160cd36bc71ec47b949893",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "9a52f07533acf12f0ea9c198b080ddbde81713607c37d9e8554b5bb3c064dc90",
+      "webp": "ff33bb9d8f89cbe764c3580886642a53075ce0e02d160cd36bc71ec47b949893"
+    },
+    "f4baef4822f5681f18147ddb04f1489be6c48822941231824865a8b83c006802": {
+      "jpeg": "58c1619d6aa74ee70a80701eb1fe9491fa1ffdc313e24d0242a3dc72186388fd",
+      "png": "7ed88b0a7b5ee46a771393c6c3fba6ec51b4f0ddf1ba3ad61f48e4b82a60076b",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "9b6197b564bbe5e1919138f9c2a0ff59ded323b7dc8a207c5c10c12542afd570",
+      "webp": "3fc2c550a810a4c5064742bd2f94bbbb0ba0c95688bc16f8cf1cb07a24555778"
+    },
+    "f58da191603e8c3e21968fc92205f57473488c107faf8b34d3bd7b3151b4ae1a": {
+      "jpeg": "c5e783d42da88e5eb00aa015e6c82ef86afe479ea2c37be17a9db8fa201fd863",
+      "png": "19315255cc4d897a4a46f0739cf93ec8e7ec41d4f7d9ac7e356f2524173d0f63",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "b1f681e0291e243c474cf5b12c24d95386245ac000f6843636bd07f14c76852b",
+      "webp": "a63afbed98456e8fa41af0781925d38981f9c9c5ee14997bcfa9121fc12510b5"
+    },
+    "f712b25bcba66eb389ac95dfdd25b7118b65a1504b102819e19402d24eda1ac3": {
+      "jpeg": "07b7e93ee0642fd66229788d8570d98e9cc40a83739736eba4504969615a5e51",
+      "png": "ad26002c27c4185154d34e124f33f83730d693f8812593790a58769af048f857",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "7a4912f161dd032a1cd5d7895ad7671fac2c8876c45e6a39645df187c334af86",
+      "webp": "15d6922941e992300051ef5a5537836b87f9e9b72f777b5560d99e98cc4d7e70"
+    }
+  },
+  "real": {
+    "029f9d282e49f285b253f199ad87109c27b56a2bd8d87d99a7eabd8a05869f5b": {
+      "jpeg": "650beaa78f0aefadb0debcef2b48ece4036531f2b5ab8fe225483c21c239099f",
+      "png": "ba2580ffc5a71f479fa073b01383bc968da07f9ba1dd9aaee959e3daecc03de4",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "ba2580ffc5a71f479fa073b01383bc968da07f9ba1dd9aaee959e3daecc03de4",
+      "webp": "6cdec0cfae6bd9ef491459441c1ecd7f4fecf6eb07a1fcbc87c1de340cdf7d85"
+    },
+    "06220547d75015780187e1375f8f27955a9cd9538293fa6c63ae3043b39eace8": {
+      "jpeg": "8387418c7fdc81dcc9e3c394d1d86a3b9a2333ad1ef1ec578db45184a47b571f",
+      "png": "bdfff16c7f754c4681883d32f8386355b3ecaf6c2378fe2a4012884f203c0106",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "bdfff16c7f754c4681883d32f8386355b3ecaf6c2378fe2a4012884f203c0106",
+      "webp": "d994e632ed6e960697d9931ad57ea8604011d85a9329274dcb88eaafeb20e94f"
+    },
+    "117fcea498a9575c9d66556b67e6291d8c627a5cdd3911c2847af8f1c90da885": {
+      "jpeg": "1f224b25f4ed23bbf7dd3a1a0d03e5ca72d54909ff94d0147d8dee90a7808e99",
+      "png": "5a92679aeeb7bfa365a626e39e338b51abc32701a655463c21411b082769e032",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "b81189151ae13d3f2fc75e6828d04dc340b87564dd82ddff40b8b73da04e81e2",
+      "webp": "9dc8f47bdf76e186cd1b34f0c7fca620fd250d52da5945d7c065669759e49f4d"
+    },
+    "14e52936cebdf16e5a6629ce707415c26122fe54af322872a2d25fec618a69ee": {
+      "jpeg": "35492847319a95f5b640f9df1816bd3bd13bd92ef6687ea6662e6fee9e6e731b",
+      "png": "63c4547149e80b355bbc3c87dcc912e35159083c9d94149ae1c6b8efcc0fef33",
+      "reason": "图标下方的字形边缘有抗锯齿差异，嵌入图和标注位置相同。",
+      "svg": "63c4547149e80b355bbc3c87dcc912e35159083c9d94149ae1c6b8efcc0fef33",
+      "webp": "01672c1adee7a58b0c36a623cb95679fd2927a0d4bcf4855e2bd49cd7564faca"
+    },
+    "2283eb4c7165c1455c11f30f4b363106301d20d6ed9d5367c504069f26e51652": {
+      "jpeg": "c51ddc2f79b551ba24f065978cbb591e46170eefec48c89efe69a1277ed27645",
+      "png": "f775b4dad66a0ad815db51cc44d4bd810f37502165bf2b96b513f983bccc0046",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "49424f785a20fa1236d6c7f896d2c29ab4dba210f6cb9bf6bf800a35026080df",
+      "webp": "f775b4dad66a0ad815db51cc44d4bd810f37502165bf2b96b513f983bccc0046"
+    },
+    "32010823055dad275c408217b067377822ec0f6304b2b6362145b6eea18a33b4": {
+      "jpeg": "4b86b7077d629eeab67d1a745414bb3c47d0c88b20e44e456250c39d5659328f",
+      "png": "4d9ffb03ccb04d1aaf1f2135777f714e662ff002814d4e75e3a0cd3aa2e25adf",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "ab5b2b72f3ac2fee0776afec2271e1edca44b8a5a4348997ae2bf89ad7c5b11d",
+      "webp": "7241edd7163f5f305ebba3c8c5fee99c4db7143c6bd82e537fa8b221f123649d"
+    },
+    "42b96ac69c61e369d9273f6c6144ce46efa8ed1a5e507fe3d01fed1fe2bcf008": {
+      "jpeg": "2a7817900a659cb061e3c11d0afaa12692f1b4d48d8d1556dcf26bbdef0da7b6",
+      "png": "f4604f81372be72981e5d4336a4f66d3768ede3123aa1aa984b126d7490a9b09",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "bee05f4cd9fb3937773ac0e2916e9c519725fc3e584442f43ca515f85f36025e",
+      "webp": "74626d1e796f6c6be05aa8e4a87ba69e70d22e3d3e3000e9fac6c3735531592e"
+    },
+    "476c2644c61fa85f441e4002420c9308d1d873703c2aa58fd49abc9348568a8e": {
+      "reason": "极小画布的文字边缘有取整差异，位置与内容相同。",
+      "svg": "39ade7df58a52d704cfa42f0566071cb68977b8f54184a6f995aadac48f49a94"
+    },
+    "4dd0ea622b0feea6daff6b953bd0fe30cc3deb8dc561828f069f83d5bd5cef75": {
+      "jpeg": "e93eb9ba4a02ede1cb5ec838a4ff9dcb245a9a7fc5602bc718ccf6fc0d4b5e9c",
+      "png": "28f1578eb680b18b1407c974c2c6c9a04a3bf5570724c280e8ae9c4d99bd1738",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "ad9bbd4b29fa88b01d82e51946cfc8eadcde7b01285414a57425b1dce57bf172",
+      "webp": "6041dcefc6ba844809ca94875f1cdae4a25f55f4ce10c7cfaf32088f4afb7227"
+    },
+    "5db1a49efe949ce3d730fda81a4267063492751212ca392450af97d246c9c929": {
+      "jpeg": "fa7eccfb50c76bab8bcf50cc48640a6685a164bca23546474d31c04d7b8e8abb",
+      "png": "98df1aa6778e0638548326711d7a1dc67bcf7aa939a9e1de7095c3089f9721be",
+      "reason": "两侧均含基线缺字或字形替换，字形边缘有微小差异，未新增缺字。",
+      "svg": "98df1aa6778e0638548326711d7a1dc67bcf7aa939a9e1de7095c3089f9721be",
+      "webp": "d02c4eca25b073ca711edf15a3b5412a7ebd8ac1e55368183f0eab9656ad63fc"
+    },
+    "64b03253d43cb7581d33277dc8253f815f2b268259101b36a66f307d7460f56e": {
+      "jpeg": "83c5844ce95d96ea1c97970d9f4d9c1c2b4d846a4af4a9ff58dd5e9273570fb8",
+      "png": "00e7f7492144781377f3475dd2f17e5dacdd785f80450eccab05350537bbf02a",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "1508718156d8ddf30b471147afb0878086fcdc18a1b8ddc38519420ab7962f21",
+      "webp": "00e7f7492144781377f3475dd2f17e5dacdd785f80450eccab05350537bbf02a"
+    },
+    "7a666a2b8bde45852b7d22ae40814333f223d56df7fe28fd51615da1b27cd0a4": {
+      "jpeg": "246f49da6afa9425a0647fb8c7ddf28e9d7c7cccb67790f5f3ef6b0dbbcc9a87",
+      "png": "cd3507b1940043d73642db6e5e1e128e924a8dae5f1eff40b61213c3f1227e26",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "9d78a4de018363d99ddf8c7696323e32d5d825961b57931bfb5b3a5e743c4ce7",
+      "webp": "cd3507b1940043d73642db6e5e1e128e924a8dae5f1eff40b61213c3f1227e26"
+    },
+    "7f976582a6d94fe56b65ce6d3bef5ab5746a6f652718979b1325a31c5a2b4e5d": {
+      "jpeg": "ff96a39d644c9fc636b5c0e10a81b6e3df70a9ed2ca501c82455098afcff719e",
+      "png": "68ace7e2306cf37a023699df3047f06deaf4b22b153c1b73073768c81a826b08",
+      "reason": "图标下方的字形边缘有抗锯齿差异，嵌入图和标注位置相同。",
+      "svg": "68ace7e2306cf37a023699df3047f06deaf4b22b153c1b73073768c81a826b08",
+      "webp": "997742c2c263a08cd70f83a7063dae122bb91dcda6cdaf3c662c17fd43171b89"
+    },
+    "cbfa051aa5f1ec1993f0ce056f67112ce4af3a8c3ac6fccfc219399ed6dc625d": {
+      "jpeg": "8bd52a9fae8fea9faa67d627c553ae9bb6b6bb07d03c34fc8423756195ebf248",
+      "png": "9c6fc90b81aa397c5484bdac8b8835d7bb8a05ff461f111f49cca47f49c22b3e",
+      "reason": "图标下方的字形边缘有抗锯齿差异，嵌入图和标注位置相同。",
+      "svg": "9c6fc90b81aa397c5484bdac8b8835d7bb8a05ff461f111f49cca47f49c22b3e",
+      "webp": "e2f32257f4f488acedd189b6aa8ff760a34501c58dd5690228d296dca2853ced"
+    },
+    "d596e2129d56e7814f80b8b4cecff8adf72f39c4bfda117b3448eb57654d500a": {
+      "jpeg": "11e89c0feedc16c70255c737afa188922b519a4c47dc03f67da28013d8dc07c4",
+      "png": "afeaf1562563257d18c844cd2a046015b726e7d76037c5c1419c409173cadfa2",
+      "reason": "两侧均含基线缺字或字形替换，字形边缘有微小差异，未新增缺字。",
+      "svg": "984aa693fcec3b4698e85b4ff5a80ad0aab587b6d1b378cb565d8c5edd2958ea",
+      "webp": "afeaf1562563257d18c844cd2a046015b726e7d76037c5c1419c409173cadfa2"
+    },
+    "f39c4e1ee675bb5201bcaaa8267f35d27821348bbd4922309d8ba1b954ff5ada": {
+      "jpeg": "9ff677f563a5584b90b31790c0d328a9214d1c82e0469af5eba4157a56317a30",
+      "png": "40ad79b560dbd72e3e6468f5db387fd7be0ca0da635fc975e2336f8fc1b5fa29",
+      "reason": "可见差异在字形和压缩后的边缘，文字、位置与图形结构一致。",
+      "svg": "6347e71eb9c934bc89fc500fd9e89f0bb56a4f7c070e0560c69dafe786c623aa",
+      "webp": "20b8503c884573d02a20c403eef2e66c14b7c265a8978cb0391f2b6cd10621ae"
+    },
+    "f6f46209561c6787bc1eb5d40e9ccf983839c41688b971f3631b368fc6ab0315": {
+      "jpeg": "11aaf7acaaa8db9f317db7a25bef663aa841b9101c4354a353850d5a80005f78",
+      "png": "a4b1025fa0d1d814006914a5821ccfbddb5729e236976d6e326ec71f3e731afc",
+      "reason": "极小画布的文字边缘有取整差异，位置与内容相同。",
+      "svg": "e0b2a37243953b1116b64b0fa3bed441321ffce2336ebcda1b63f1c3c5d5b720",
+      "webp": "a4b1025fa0d1d814006914a5821ccfbddb5729e236976d6e326ec71f3e731afc"
+    }
+  }
+}

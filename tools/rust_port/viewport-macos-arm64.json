@@ -1,0 +1,1780 @@
+{
+  "real": {
+    "06220547d75015780187e1375f8f27955a9cd9538293fa6c63ae3043b39eace8": {
+      "reason": "红绿堆叠柱图。DIB 图案的 RGB 表为灰和浅绿，旧版将图案留白。柱高、标签和轴线保持，GDI 中的空位图仍报告部分渲染。",
+      "options": {
+        "dpi": 200,
+        "size_hint": null,
+        "backend": "replay"
+      },
+      "commands": {
+        "reference": "efd480361af1ee5c007e71e1ee7287e6447419cb3dfe6fd9f8c3204de97135c4",
+        "rust": "64292e02abca77b8ea51349e223e4fe107ce7100b2558f31c7c453c9c37efec3"
+      },
+      "outputs": {
+        "png": {
+          "reference": {
+            "sha256": "2560d2d7d1732fa76bb28df243d0e3f9c604d04d36b19bfe811e847bb752ce4d",
+            "outcome_sha256": "2f9a8fe1837cbd1bf3140fd38e43d142503d1153f2f2853af6a268a060b7c480",
+            "size": [
+              2490,
+              1269
+            ],
+            "partial": true
+          },
+          "rust": {
+            "sha256": "d6dfd9ef6c2c83b038fb9a49c9fd8ae3b3ecb1bbead9066dab010712044b50d2",
+            "outcome_sha256": "e26a8e262c913abc343c7d83f39c525b306be2af3f61300893863ed5d362ab66",
+            "size": [
+              2490,
+              1269
+            ],
+            "partial": true
+          }
+        },
+        "svg": {
+          "reference": {
+            "sha256": "e62988d98b0cb63f386e698140f42a5f5afe3fe31bce9dad050e178c9f35da71",
+            "outcome_sha256": "b1a6e3436ff7a7f499aa2e0244aec409db66064538bd584bdaa5a649901b3ec7",
+            "size": [
+              2490,
+              1269
+            ],
+            "partial": true
+          },
+          "rust": {
+            "sha256": "e738a241d43c104a5a0fbd541fd6717128aef7d836af9452e1bc330e150139c3",
+            "outcome_sha256": "a8a73f9bf0e6f5936ea8d79e3bff20f561bad5bf5ae8fbf8a9f6da6e6d556f6f",
+            "size": [
+              2490,
+              1269
+            ],
+            "partial": true
+          }
+        },
+        "jpeg": {
+          "reference": {
+            "sha256": "94a89f214c94de059b3563333aad45d739249a7f9ca07927fe756ffccd0063cd",
+            "outcome_sha256": "2b102268607f42da9f8d6aa5b80858cfc0008b25b48b1e1a327b18c70a5a69d0",
+            "size": [
+              2490,
+              1269
+            ],
+            "partial": true
+          },
+          "rust": {
+            "sha256": "09c282ee6cb7463d1e8f59e1a03db971a7f2a132071f07d4960d8fdeb379592a",
+            "outcome_sha256": "78a669be76e52a9d4be62dd658ceb5ab6d5d41a4ce1b228a82cf8b8870a92b65",
+            "size": [
+              2490,
+              1269
+            ],
+            "partial": true
+          }
+        },
+        "webp": {
+          "reference": {
+            "sha256": "bdfa46a82468cee8345c7b8a0116a587b3fea124ece579630180f4d15f4b2b70",
+            "outcome_sha256": "26dff3929d02b7ea8267ef0096f259187fbc714647cfc826f12b029c0336e410",
+            "size": [
+              2490,
+              1269
+            ],
+            "partial": true
+          },
+          "rust": {
+            "sha256": "dc7cf0c934e3b84546a6fb26ef447d5670fd473b531f0f83bff4e291047d0923",
+            "outcome_sha256": "39787b24b619d4a44ded53fadd3fa20c13a131ed5a457f965337ef76b68ebd72",
+            "size": [
+              2490,
+              1269
+            ],
+            "partial": true
+          }
+        }
+      },
+      "direct_svg": {
+        "reader": "resvg 0.48.1 macOS ARM64",
+        "rgb_sha256": "75c55e7884e47fa67554ff3b6630e3d4c6b14fb6465cda3f28e413e2ced91708",
+        "visible_bbox": [
+          22,
+          9,
+          2475,
+          1257
+        ]
+      }
+    },
+    "f6f46209561c6787bc1eb5d40e9ccf983839c41688b971f3631b368fc6ab0315": {
+      "reason": "标准 WMF 尺寸图缺少目标视口，用首个有效逻辑窗口后由 3×2 恢复到 2600×1900。核对 465、770、斜撑、边框及外侧尺寸线。",
+      "options": {
+        "dpi": 200,
+        "size_hint": null,
+        "backend": "replay"
+      },
+      "commands": {
+        "reference": "caa24aed39c30e1d4648ae7644c5be68e2aad7977303e00713de1ba638884d85",
+        "rust": "ade363710b700018092a3bbf82e3f11a230f9a599fdd4c69ccef8ecf7d6b47c4"
+      },
+      "outputs": {
+        "png": {
+          "reference": {
+            "sha256": "23207a20512b8d6a347224066331ae5f9f62e2654d3f7b01579768d2ec0219ef",
+            "outcome_sha256": "b989966fd5cb44d693a11c75e61979dc8a1a62e6926df623fe61e34a9c10d320",
+            "size": [
+              3,
+              2
+            ],
+            "partial": false
+          },
+          "rust": {
+            "sha256": "1b238600e87613685b734d0833d38ed52034b0f698735986860c4c2167098ea6",
+            "outcome_sha256": "9c80ba79f51717bc9f9ac4b1a343711316d83ed06dfe953ae9f68890176c78e1",
+            "size": [
+              2600,
+              1900
+            ],
+            "partial": false
+          }
+        },
+        "svg": {
+          "reference": {
+            "sha256": "1c0efed568cd684f35a6cee7642ec33d338f6d69b2b407b4df603c3054c888b8",
+            "outcome_sha256": "a8c8c8a58e16e82b2c8d31772f7cf819d9de2fe44698ea6d3e9097ba73cc78a5",
+            "size": [
+              3,
+              2
+            ],
+            "partial": false
+          },
+          "rust": {
+            "sha256": "a72ef69ddd1068b6227012fc914db43fc49f496ccc8eaf4f6922d8bda8249a83",
+            "outcome_sha256": "491e8266bf91af11ba0d88f52897f216b2d13162f2fe3b425c5f6d807cfa59d3",
+            "size": [
+              2600,
+              1900
+            ],
+            "partial": false
+          }
+        },
+        "jpeg": {
+          "reference": {
+            "sha256": "b7cfc1d15bc417b4feea9a50a5d72502ce3977c86f5a1a658617e3adb9c77fa0",
+            "outcome_sha256": "a6c14499d5c5068e4af5616dd6f4b0a65c4db0e015c9ef08088fe044238e286c",
+            "size": [
+              3,
+              2
+            ],
+            "partial": false
+          },
+          "rust": {
+            "sha256": "6b6e2ac8326f543d05cc6b1b7daa2d134a4e6f534aae2910d02691468ea9736f",
+            "outcome_sha256": "65162d4219f46664228a1f7ba8fae1f380c4ce9b0dbb25f44cb67c742028a332",
+            "size": [
+              2600,
+              1900
+            ],
+            "partial": false
+          }
+        },
+        "webp": {
+          "reference": {
+            "sha256": "56b17cf7cca0fd65ff8c8fa3908d83acda3c436b0e4bf625fd9bbc6fe91d36e4",
+            "outcome_sha256": "35b61061c38aabac4a498c488add7b37d7104d29c184cc542dad3264511fbfc8",
+            "size": [
+              3,
+              2
+            ],
+            "partial": false
+          },
+          "rust": {
+            "sha256": "1f75898e87eac29bca04831c873a2ffde0a4c7ce0033fb566e9fcb0b2855979c",
+            "outcome_sha256": "60a5a646d5f2a12f75be3eb17c9a28e04c6f996f9b4cb224b724db8b92242153",
+            "size": [
+              2600,
+              1900
+            ],
+            "partial": false
+          }
+        }
+      },
+      "direct_svg": {
+        "reader": "resvg 0.48.1 macOS ARM64",
+        "rgb_sha256": "b743a56a8e6948f25b08b793e286ac6bf57e4f8cb2e504c773def96a28a9a77b",
+        "visible_bbox": [
+          0,
+          99,
+          2557,
+          1817
+        ]
+      }
+    },
+    "31ea5fb0b211c95c556893bf04933befd140428ff5e02bf492664cf42cdc1fc4": {
+      "reason": "同一尺寸图的 placeable 版本，外框作为宿主视口。图面由几乎不可见恢复，方位和标注与标准版本一致，细线比参照阅读器浅。",
+      "options": {
+        "dpi": 200,
+        "size_hint": null,
+        "backend": "replay"
+      },
+      "commands": {
+        "reference": "83faaa072fe63dfbb544f63abee5857b271a0e10d9c088743d367bc677966c98",
+        "rust": "96551f32df58cbf22d221d05bed5d7b150e47aaad64cbadd25982eae7975681d"
+      },
+      "outputs": {
+        "png": {
+          "reference": {
+            "sha256": "375c37e311276fa905311b8f705e659ed49e68178909054a525636661e65107c",
+            "outcome_sha256": "b827f90e8e57f9c233f2bc121282528ca59cfa52bc4ec8c7217d6eb19b7182ab",
+            "size": [
+              2133,
+              1560
+            ],
+            "partial": false
+          },
+          "rust": {
+            "sha256": "fef210af4ba8f8ccd5b1f73b4c69ae07a8754fb7bcac723ee0977ad1575c5453",
+            "outcome_sha256": "b827f90e8e57f9c233f2bc121282528ca59cfa52bc4ec8c7217d6eb19b7182ab",
+            "size": [
+              2133,
+              1560
+            ],
+            "partial": false
+          }
+        },
+        "svg": {
+          "reference": {
+            "sha256": "b5284b08b277c5d76008fa0636753265edb9fff791ce18750ba10a3175af8f66",
+            "outcome_sha256": "cf94ce5b0bfb5ba4292841451a540e594f07487882dd19ff1419ff0f0d7c7640",
+            "size": [
+              2133,
+              1560
+            ],
+            "partial": false
+          },
+          "rust": {
+            "sha256": "fc64dc1b221b632cd961c5a2befeac5594a05030916727e2ef38b6c1ad70c322",
+            "outcome_sha256": "cf94ce5b0bfb5ba4292841451a540e594f07487882dd19ff1419ff0f0d7c7640",
+            "size": [
+              2133,
+              1560
+            ],
+            "partial": false
+          }
+        },
+        "jpeg": {
+          "reference": {
+            "sha256": "c7bc3c9f48c077b137c4216e5d45776c805ead1f8b3592676783b65818972a8f",
+            "outcome_sha256": "04c7b6832f7de39ebd84023408f4ec4c81ec47ef2cea00963a7f6d3fa5da9dde",
+            "size": [
+              2133,
+              1560
+            ],
+            "partial": false
+          },
+          "rust": {
+            "sha256": "19798ff0b6f2f7f3daa6df51cbcb6adc05e5a5001acd7d4fafd901650153e825",
+            "outcome_sha256": "04c7b6832f7de39ebd84023408f4ec4c81ec47ef2cea00963a7f6d3fa5da9dde",
+            "size": [
+              2133,
+              1560
+            ],
+            "partial": false
+          }
+        },
+        "webp": {
+          "reference": {
+            "sha256": "3bd6ead88bb0cb9be92494bdf82d7fcbbcfd7c80f0962b25a23d7679f3bcb7a1",
+            "outcome_sha256": "d5ca04cfb298fa3820a39b6d1308695d3c6bfdcc9e87c6cc4819e58d663a76d9",
+            "size": [
+              2133,
+              1560
+            ],
+            "partial": false
+          },
+          "rust": {
+            "sha256": "d2aec2c3a3243ba6caf9267a8a71d04b0a5ab53af627d3a9779933112507534b",
+            "outcome_sha256": "d5ca04cfb298fa3820a39b6d1308695d3c6bfdcc9e87c6cc4819e58d663a76d9",
+            "size": [
+              2133,
+              1560
+            ],
+            "partial": false
+          }
+        }
+      },
+      "direct_svg": {
+        "reader": "resvg 0.48.1 macOS ARM64",
+        "rgb_sha256": "f1f25806f1847d5b24fcf5d1e8119cfde4764478e041b25eb1d5f1588b37544d",
+        "visible_bbox": [
+          0,
+          81,
+          2098,
+          1492
+        ]
+      }
+    },
+    "476c2644c61fa85f441e4002420c9308d1d873703c2aa58fd49abc9348568a8e": {
+      "reason": "电源流程图从 16×2 恢复。以窗口为视口后受绘制预算等比缩至 4600×1918。核对两条路径、DC/DC 方框、箭头和下方说明。",
+      "options": {
+        "dpi": 200,
+        "size_hint": null,
+        "backend": "replay"
+      },
+      "commands": {
+        "reference": "37d958df50d6bb62bbfaaf6e8ac0e80dc0ac36270a562f9bb3d4b578f43d4cb2",
+        "rust": "2aece4a15e9a851d16660163352a4d480cca31f64c89afdeb4a08e9874509861"
+      },
+      "outputs": {
+        "png": {
+          "reference": {
+            "sha256": "f4cbec44bb08f262414b2a1c74e14161c2de6dffadfae0f0003512ab058dcead",
+            "outcome_sha256": "341b32585778c6da49d6ff032d21d1fa18d47179682b7602d0ffd9f88014e781",
+            "size": [
+              16,
+              2
+            ],
+            "partial": false
+          },
+          "rust": {
+            "sha256": "cd937ae8e4e9eadb91b4e18ead2f7b21ee8c4f7dea5d4359eb36b918937590d2",
+            "outcome_sha256": "0e3d291d79670f87e0aec5f51c255ad7dfaaa66ea2a9a866c0472bd8aa1cc434",
+            "size": [
+              4600,
+              1918
+            ],
+            "partial": false
+          }
+        },
+        "svg": {
+          "reference": {
+            "sha256": "c0202ac33f6b12434288c36ab0da1987357e0e5475ab40fb1b82c6a8493ba188",
+            "outcome_sha256": "7008cf7189f82fe7de0e52774de88a5e3b9c17aebc1c3914a7206856a04d05fa",
+            "size": [
+              16,
+              2
+            ],
+            "partial": false
+          },
+          "rust": {
+            "sha256": "b332639468929f663e7a8da474a10ba11e735064edd0329eee4c86ed3222fb03",
+            "outcome_sha256": "6b47b621894d6d9ae9145ff69a49afc60693c70810db7f4112d0a1c3ef4ca904",
+            "size": [
+              4600,
+              1918
+            ],
+            "partial": false
+          }
+        },
+        "jpeg": {
+          "reference": {
+            "sha256": "3ce5a6e205bb1b7caee0e949462e1401c565bfd85dc8a20fc30e6f54ecd2dfb1",
+            "outcome_sha256": "c5e690b7bba863e5c9cb90fae76e546b3d61b7e4a7f0a43982ae3a2bbf282aca",
+            "size": [
+              16,
+              2
+            ],
+            "partial": false
+          },
+          "rust": {
+            "sha256": "58d91aa30e9ca78e3f3885e52b8e7ffef6adba996b844d6aba037d967bcdcaba",
+            "outcome_sha256": "b8c60819e3fa2a7dc54ef0f65615f698a77e5d5b33b3bfdd8b6d9b97b5e69856",
+            "size": [
+              4600,
+              1918
+            ],
+            "partial": false
+          }
+        },
+        "webp": {
+          "reference": {
+            "sha256": "c53a4b3d0860cd939b6beb2b5dcab7feda9b798047235bdfee300ebf71f3a44e",
+            "outcome_sha256": "e0a8854266f62765d2c88b9e6cdacc32c62ea5fcef2597b3be24b316653cc9f8",
+            "size": [
+              16,
+              2
+            ],
+            "partial": false
+          },
+          "rust": {
+            "sha256": "da7e6f31b71e4a987dde473a39a75853b9cee65123a790ee74fc6116e8d92db5",
+            "outcome_sha256": "2c03c215262d78af773af4d7aa797abb38601bdabe2a2a6abe2f99c6c4a70ea9",
+            "size": [
+              4600,
+              1918
+            ],
+            "partial": false
+          }
+        }
+      },
+      "direct_svg": {
+        "reader": "resvg 0.48.1 macOS ARM64",
+        "rgb_sha256": "766f0157485d4be25ba6bc5d16d28ada5bc97dd319c070725fab3c3bc5f2abf2",
+        "visible_bbox": [
+          166,
+          166,
+          4434,
+          1712
+        ]
+      }
+    },
+    "029f9d282e49f285b253f199ad87109c27b56a2bd8d87d99a7eabd8a05869f5b": {
+      "reason": "横轴的 Symbol 字体 F062 槽原先显示缺字，按官方映射恢复小写希腊字母 β。三条曲线及坐标未变。",
+      "options": {
+        "dpi": 200,
+        "size_hint": null,
+        "backend": "replay"
+      },
+      "commands": {
+        "reference": "723d3fa4a7da059738c6839e1c9b1d4417e49eb3fddf7e2cbd24df3d41ce74a5",
+        "rust": "2a3ac27895abc47a25ad001d8bd3cc7b16e20a39363197a6437b4718cc2d1517"
+      },
+      "outputs": {
+        "png": {
+          "reference": {
+            "sha256": "f901b59fefd01cbdd109145b75efab3b7d5095b3523bfb4aa80854bd6445dfda",
+            "outcome_sha256": "8dede13f024f3c8c3514cba7f6f1490e7dc788df2a20fafb5ec9aab0f050a0b0",
+            "size": [
+              1182,
+              887
+            ],
+            "partial": false
+          },
+          "rust": {
+            "sha256": "d7c85e4e9ff27b59c5689b927a4ecf07df2388fcc4b24c084c1ec337d109fcf1",
+            "outcome_sha256": "8dede13f024f3c8c3514cba7f6f1490e7dc788df2a20fafb5ec9aab0f050a0b0",
+            "size": [
+              1182,
+              887
+            ],
+            "partial": false
+          }
+        },
+        "svg": {
+          "reference": {
+            "sha256": "21da5b885e6c0bb448823fe6f1f78a1d1ab4562af22a237324a8beeb92bdfc70",
+            "outcome_sha256": "842d66317a02cb09f9ae984f7b25b93a1dfc8e62d18969045b31e4b3b3fdf6a4",
+            "size": [
+              1182,
+              887
+            ],
+            "partial": false
+          },
+          "rust": {
+            "sha256": "0bc3ceb6270117bcfd778ecae580c17f83b99a399edf052e6a0085d584744fe9",
+            "outcome_sha256": "842d66317a02cb09f9ae984f7b25b93a1dfc8e62d18969045b31e4b3b3fdf6a4",
+            "size": [
+              1182,
+              887
+            ],
+            "partial": false
+          }
+        },
+        "jpeg": {
+          "reference": {
+            "sha256": "05e4eeae2b2c04f1c3cf2a847a043b40218ce2fa6e808940cced691258ca67f1",
+            "outcome_sha256": "ec2b93bd40e90b0223c870e4efee6834f0f345280ce849765473265457502d92",
+            "size": [
+              1182,
+              887
+            ],
+            "partial": false
+          },
+          "rust": {
+            "sha256": "12b39bf1ba9be445d6959cab281b64943ec42a2afae279711fdeaa11093ac81a",
+            "outcome_sha256": "ec2b93bd40e90b0223c870e4efee6834f0f345280ce849765473265457502d92",
+            "size": [
+              1182,
+              887
+            ],
+            "partial": false
+          }
+        },
+        "webp": {
+          "reference": {
+            "sha256": "a5ac320f79650c043e70f19fd2f779f60c7bdd3b96c1949f2ebf2757afdfdd94",
+            "outcome_sha256": "6b5716c33742f232d0518e1aa14e2a88f72bb4f643e42879d6cdfef662f3ef30",
+            "size": [
+              1182,
+              887
+            ],
+            "partial": false
+          },
+          "rust": {
+            "sha256": "c0b4e7ab66c50032248380a1c548930bd3ddcd8b23902fb67f5f62eaff352456",
+            "outcome_sha256": "6b5716c33742f232d0518e1aa14e2a88f72bb4f643e42879d6cdfef662f3ef30",
+            "size": [
+              1182,
+              887
+            ],
+            "partial": false
+          }
+        }
+      },
+      "direct_svg": {
+        "reader": "resvg 0.48.1 macOS ARM64",
+        "rgb_sha256": "e3a43f6b7a1078cf11d5c981049073b76124b2b56e10ffd17bdf6eb3d7830348",
+        "visible_bbox": [
+          0,
+          0,
+          1182,
+          887
+        ]
+      }
+    },
+    "666db2c06aaf7c71047e0280d221677f966396d34a6ca2f32f7ceff35cf8475a": {
+      "reason": "Dual 没有普通绘制流。原版空白，现用路径、单一边缘色和 256 项混合因子回放同心椭圆渐变。900 DPI 核对平铺中心、四边裁切与透明间隙。",
+      "options": {
+        "dpi": 200,
+        "size_hint": null,
+        "backend": "replay"
+      },
+      "commands": {
+        "reference": "7a3aa23276c8d812515a52c23406d737aa400b7cc34959e38285e3eff70f6405",
+        "rust": "2561ecbfc7d11c707809ba84ffa1f62757f22d630b384c6f26952d7044926a8b"
+      },
+      "outputs": {
+        "png": {
+          "reference": {
+            "sha256": "8957d5383278321c5ac20e6eb59a9ba3de17823e4d60f402e782cb7278a8f4cb",
+            "outcome_sha256": "cec7b713d86ccabae176b2986d83a1b1785bcdd36c54f350cd3d50ab367d08d2",
+            "size": [
+              94,
+              94
+            ],
+            "partial": false
+          },
+          "rust": {
+            "sha256": "3e92a54beb777d445f2fdc686a97dca8e97bd3ddd6dcf10dfda88847c0ef4d6a",
+            "outcome_sha256": "cec7b713d86ccabae176b2986d83a1b1785bcdd36c54f350cd3d50ab367d08d2",
+            "size": [
+              94,
+              94
+            ],
+            "partial": false
+          }
+        },
+        "svg": {
+          "reference": {
+            "sha256": "82ef750d2350159452ce83ed841a2130c6daa160977fc0627339e516aa40ff48",
+            "outcome_sha256": "4b7c3b147bd04f1b1054bc735328bedfd3ebbae964b7f21e2609cb759e2a5ccf",
+            "size": [
+              94,
+              94
+            ],
+            "partial": false
+          },
+          "rust": {
+            "sha256": "05065ed3ccfc4a32c29939e0c4adc2813a68969c0ae08dab338df4ab946626d4",
+            "outcome_sha256": "4b7c3b147bd04f1b1054bc735328bedfd3ebbae964b7f21e2609cb759e2a5ccf",
+            "size": [
+              94,
+              94
+            ],
+            "partial": false
+          }
+        },
+        "jpeg": {
+          "reference": {
+            "sha256": "68694d5de859040a745041341a16afae202bcaa2d427dd3fa5b14b6516bef930",
+            "outcome_sha256": "b8dd001fbbbbca82d44e65ae5510d49d8f51ce314a311d011a4cb3ef10a62c39",
+            "size": [
+              94,
+              94
+            ],
+            "partial": false
+          },
+          "rust": {
+            "sha256": "b9624d749e7bbd9589bda53ee611a3f14b23ec42b271374b789c8f2e5435196a",
+            "outcome_sha256": "b8dd001fbbbbca82d44e65ae5510d49d8f51ce314a311d011a4cb3ef10a62c39",
+            "size": [
+              94,
+              94
+            ],
+            "partial": false
+          }
+        },
+        "webp": {
+          "reference": {
+            "sha256": "b05b6f084a10d9c9e3092f949a34ff9a1167390a5edf12eded4508aa31d72127",
+            "outcome_sha256": "6672ba17d984162b5d619f15b4afd42ea764fcf927a4517181e725ca4d320f70",
+            "size": [
+              94,
+              94
+            ],
+            "partial": false
+          },
+          "rust": {
+            "sha256": "2cce7e4d29a750052075904443d561b2119bc8668f71c68080c17ae0fa9aa9e9",
+            "outcome_sha256": "6672ba17d984162b5d619f15b4afd42ea764fcf927a4517181e725ca4d320f70",
+            "size": [
+              94,
+              94
+            ],
+            "partial": false
+          }
+        }
+      },
+      "direct_svg": {
+        "reader": "resvg 0.48.1 macOS ARM64",
+        "rgb_sha256": "a97d773f4eadb8b760fc96b9c05b50b4c9bb86380947545107d1a607aa9f5e16",
+        "visible_bbox": [
+          6,
+          6,
+          83,
+          83
+        ]
+      }
+    },
+    "fd589eaac05cfcaa206948a84fe57041a0765fa64eac10f077562f6e1d2253b8": {
+      "reason": "Dual 没有可用的普通绘制流。原版空白，现按嵌入声明回放多层图片、分段对象和设备坐标标签，核对 31,4%、六个标志及西语说明。保留近似绘制诊断。",
+      "options": {
+        "dpi": 200,
+        "size_hint": null,
+        "backend": "replay"
+      },
+      "commands": {
+        "reference": "438020631890e2d4643bb2d86585bd56fbe020ea7cd58bd6a3d32695cb267bc7",
+        "rust": "5c186b0926ea18145db9666cbc9f1fa5c6f2229b6c8db24e576ce34ce0a2eef6"
+      },
+      "outputs": {
+        "png": {
+          "reference": {
+            "sha256": "5f166a1eaf7e90d9523e0d56f7882293892ee03873a5d0c3ddceefae9b65d90c",
+            "outcome_sha256": "1843b27e292099c32a6ec57c99ef0498f62809b7cbeb297c3d66c9828a093662",
+            "size": [
+              545,
+              1599
+            ],
+            "partial": false
+          },
+          "rust": {
+            "sha256": "05190906e03e6d711f2342631889783610ffce68650968ef9fafbeb62b708ba0",
+            "outcome_sha256": "cb397fadb3ead7f984921862dcc1290901d3077686b802fc1c0662528787d6e9",
+            "size": [
+              545,
+              1599
+            ],
+            "partial": true
+          }
+        },
+        "svg": {
+          "reference": {
+            "sha256": "15f06dec6279c094cad1a3587b70a0c32b41ca5e31f11f5df17e59b0ea3684cd",
+            "outcome_sha256": "618c480584610d67abf203b63e58ec5d56f64eff529ddf27188fcc8c09dd1472",
+            "size": [
+              545,
+              1599
+            ],
+            "partial": false
+          },
+          "rust": {
+            "sha256": "df03eea35ce067d18a71083f9f79dd2113c479fa499ce1161587486c80d87329",
+            "outcome_sha256": "eba4646a227e678a16c8372abfa1db9eb2c25c3a43b575cbf9182e5cd7c71e8f",
+            "size": [
+              545,
+              1599
+            ],
+            "partial": true
+          }
+        },
+        "jpeg": {
+          "reference": {
+            "sha256": "9c6c56076ad2345634572b49152776a086897722822e6a1004223e431f140926",
+            "outcome_sha256": "7d56d185df6b65c3dfb7404ff997b3abda51dda826f2d35a26679f96cb0b8950",
+            "size": [
+              545,
+              1599
+            ],
+            "partial": false
+          },
+          "rust": {
+            "sha256": "7ecbdf4979d55e648b8a3d8970207978bbae10469973c73a9c86adf956aec1a4",
+            "outcome_sha256": "f41ea343a9d893782b6b352775f80bea504c3ea86d77e7b0d0cff8fbd7be07db",
+            "size": [
+              545,
+              1599
+            ],
+            "partial": true
+          }
+        },
+        "webp": {
+          "reference": {
+            "sha256": "56314b8f61c9123c4f406374e53d4070457056dfc798a9a7a54961958caf9e26",
+            "outcome_sha256": "4505919a0f2dc712c5ccd62255be4c4c46e25edc23b1904df530cad3f1a127bf",
+            "size": [
+              545,
+              1599
+            ],
+            "partial": false
+          },
+          "rust": {
+            "sha256": "825d231e5b54f1015f200d8deff8683ca51c1c5d9d9694c069a4cfe26cba337d",
+            "outcome_sha256": "34c24092063fde178b880081f1afc33c691fab79fd34ef738744d7df94a4fb6f",
+            "size": [
+              545,
+              1599
+            ],
+            "partial": true
+          }
+        }
+      },
+      "direct_svg": {
+        "reader": "resvg 0.48.1 macOS ARM64",
+        "rgb_sha256": "85db63794d00943dfb580da098a2b19c672dc8b22aa81b8aca292d3474f8ded1",
+        "visible_bbox": [
+          18,
+          11,
+          534,
+          1592
+        ]
+      }
+    },
+    "2c454c66ff8e37b363d58d7ff458f091e54516a7d9545d0bcd10169a926bb2a7": {
+      "reason": "甘特图原版空白。以蓝色选中画刷回放无源图的 PATCOPY，按 Windows-31J 补全罗马数字，逐字节合并位移，清空 HOME 后阶段编号 Ⅰ、Ⅱ 与日文仍可见。核对 2005 至 2013 年、日文标题、任务底纹和箭头，工作量增加触发等比缩放。",
+      "options": {
+        "dpi": 200,
+        "size_hint": null,
+        "backend": "replay"
+      },
+      "commands": {
+        "reference": "2670854460d1246e0454ccc31811b0a07ca649ef0ffbecc458bf82f346ca6ba2",
+        "rust": "0a8998e4d37c16933ba35f894c8d1c71d9795bf06209e9cd1225a0ea678881a1"
+      },
+      "outputs": {
+        "png": {
+          "reference": {
+            "sha256": "c3edc8fe8687a722874e07d0ccaf7dc5a1c4c66e961d3a9de828da6b12056207",
+            "outcome_sha256": "fe6a22c18a89577076f9b029732684705d946ab572187b99c310a0df73dd374b",
+            "size": [
+              1998,
+              1348
+            ],
+            "partial": true
+          },
+          "rust": {
+            "sha256": "ee74d143add4b8075e16b3aac3fed88a6ca9b6c817b30121d65b16125f11540f",
+            "outcome_sha256": "5831a83a8eb875df462502f69b3f32e94aeddee5f5cf79ea2141f6b3e6820812",
+            "size": [
+              1651,
+              1114
+            ],
+            "partial": true
+          }
+        },
+        "svg": {
+          "reference": {
+            "sha256": "cc64ea72675e319dcc7e3817a0033c78344a99ac2d937cba73274e65c5381c03",
+            "outcome_sha256": "83c9b133a04ca256919c0469b3b703b018d95f7d36f7cdf6dbc3c1fa491c0af9",
+            "size": [
+              1998,
+              1348
+            ],
+            "partial": true
+          },
+          "rust": {
+            "sha256": "47a8009201cc87251ac89b4819e1ef76c328eb059af507b02c88a33fe1a283f4",
+            "outcome_sha256": "dab368a5995a2bdaceec3bbcf103e1c23fc56588cf760c65bcb0861934a58f6b",
+            "size": [
+              1651,
+              1114
+            ],
+            "partial": true
+          }
+        },
+        "jpeg": {
+          "reference": {
+            "sha256": "b302f429b69b34f4117a56803aef3b873691d15ef2a4487339818575381f0190",
+            "outcome_sha256": "b2c0fbd483879595337b570c147bc1dfa02ebe4347df85ad7ffba0c439600f4e",
+            "size": [
+              1998,
+              1348
+            ],
+            "partial": true
+          },
+          "rust": {
+            "sha256": "675eac432170720c705e4c784a1933d37b7e209a9f2611f42313934738753e15",
+            "outcome_sha256": "cbff04e3db63496b4d38f2d799506a774ebba2edc776d851a8b794f68babd2ce",
+            "size": [
+              1651,
+              1114
+            ],
+            "partial": true
+          }
+        },
+        "webp": {
+          "reference": {
+            "sha256": "30b74b6dcae4485830d4e781706efb8695c1165e6d5ec5e34474a87397de2b32",
+            "outcome_sha256": "118cedb6eaa09740fb267b7ff63ca9295dc421a588cf1d1fc88a18d610c50f84",
+            "size": [
+              1998,
+              1348
+            ],
+            "partial": true
+          },
+          "rust": {
+            "sha256": "0b4e5b4d98740905b0e2fbb4718b13b290c39e3cf85a4e6ef9e004f5300ba172",
+            "outcome_sha256": "8973fcd578bf3f4de26df1178c64fb975a6c0077148635face5d00a06670355c",
+            "size": [
+              1651,
+              1114
+            ],
+            "partial": true
+          }
+        }
+      },
+      "direct_svg": {
+        "reader": "resvg 0.48.1 macOS ARM64",
+        "rgb_sha256": "4918c18770854f91825d03073520e2520444a645b0ad562563ae7d4737ab62b8",
+        "visible_bbox": [
+          0,
+          0,
+          1651,
+          1114
+        ]
+      }
+    },
+    "7a666a2b8bde45852b7d22ae40814333f223d56df7fe28fd51615da1b27cd0a4": {
+      "reason": "外框按有效逻辑窗口重新映射。核对公式 h、等号、分数、上标和 gt，边距缩小，无截字。",
+      "options": {
+        "dpi": 200,
+        "size_hint": null,
+        "backend": "replay"
+      },
+      "commands": {
+        "reference": "b57ecc9e8b7ec5691e2249bd895b7af14312fbe0c6cb02e1c2f65a1453f59840",
+        "rust": "1719f28dc1ca46210a211d9c1733f99016987f764ab0abefb5fb02056a3cb16b"
+      },
+      "outputs": {
+        "png": {
+          "reference": {
+            "sha256": "0aeb408cdca80ccee402283faed6f03c15373c06befee4f373f7a2eb966f2760",
+            "outcome_sha256": "0a0f3f4e9d90e27a8961f30f63682ce0db1c3bb40f4ddd8d65540360a94fa8b9",
+            "size": [
+              128,
+              86
+            ],
+            "partial": false
+          },
+          "rust": {
+            "sha256": "d7cd02320dc01e0f1ea6eb3c349ab1a2b72bf1939a903d400a8983839b16b6d3",
+            "outcome_sha256": "0a0f3f4e9d90e27a8961f30f63682ce0db1c3bb40f4ddd8d65540360a94fa8b9",
+            "size": [
+              128,
+              86
+            ],
+            "partial": false
+          }
+        },
+        "svg": {
+          "reference": {
+            "sha256": "13a9611419ee0c9b6966af102e147a21541b539549c8c14f40a0a6e30b59d678",
+            "outcome_sha256": "e0aeddd0dc4ed1e763816f5d1686f213c3b37a1f650bfae2dea2a8130d825030",
+            "size": [
+              128,
+              86
+            ],
+            "partial": false
+          },
+          "rust": {
+            "sha256": "9cbfe57640b4dc25b002ad71b465b4b2823a3ffe4822656096261a5b1ecb192a",
+            "outcome_sha256": "e0aeddd0dc4ed1e763816f5d1686f213c3b37a1f650bfae2dea2a8130d825030",
+            "size": [
+              128,
+              86
+            ],
+            "partial": false
+          }
+        },
+        "jpeg": {
+          "reference": {
+            "sha256": "1c6c83b3da96268dac6607a968b78449200cfeace576c83e7a97b385da86bacb",
+            "outcome_sha256": "67004a5e84bcfa8e797451b15ac8f2ab41758d3e6dd0b1796ba87a2cc3ce270b",
+            "size": [
+              128,
+              86
+            ],
+            "partial": false
+          },
+          "rust": {
+            "sha256": "a7c8e37a8bf04f4c0463f75eeab06e4e89d59ab98dd154d25c6a6adcd244b353",
+            "outcome_sha256": "67004a5e84bcfa8e797451b15ac8f2ab41758d3e6dd0b1796ba87a2cc3ce270b",
+            "size": [
+              128,
+              86
+            ],
+            "partial": false
+          }
+        },
+        "webp": {
+          "reference": {
+            "sha256": "f1ab9e1c768d5097c83bcca5a885ab02d04ce39ffd91d85d76706c4878110a65",
+            "outcome_sha256": "4752f7f6b9d4d24982eb977c5e1d8628466301b92774110bc39585e25d80fb50",
+            "size": [
+              128,
+              86
+            ],
+            "partial": false
+          },
+          "rust": {
+            "sha256": "6100b319c63709c6df650b39bd5dff403a0fbeb1c32cd17138a69316bb1bbc23",
+            "outcome_sha256": "4752f7f6b9d4d24982eb977c5e1d8628466301b92774110bc39585e25d80fb50",
+            "size": [
+              128,
+              86
+            ],
+            "partial": false
+          }
+        }
+      },
+      "direct_svg": {
+        "reader": "resvg 0.48.1 macOS ARM64",
+        "rgb_sha256": "f7ab39eafaea2b73c83376ec675abc9d2772193f950465e143fba2f39b0de952",
+        "visible_bbox": [
+          5,
+          9,
+          121,
+          79
+        ]
+      }
+    },
+    "d596e2129d56e7814f80b8b4cecff8adf72f39c4bfda117b3448eb57654d500a": {
+      "reason": "公式按外框映射。Symbol B4 槽按 Adobe 表从缺字恢复为 ×，核对两个根式、2×80、分数线和中文“分”字，清空 HOME 后由系统字体覆盖。",
+      "options": {
+        "dpi": 200,
+        "size_hint": null,
+        "backend": "replay"
+      },
+      "commands": {
+        "reference": "c578d831d2f2ac8851134abac994ae833d1eb9a620a9354ec3284354738d3c0d",
+        "rust": "9e584428a355c75f026f25f581d033d8dfe4f37fded5fea8003e5d1c121fedbe"
+      },
+      "outputs": {
+        "png": {
+          "reference": {
+            "sha256": "ed679fa91ecf6a28c20d90695f530b84fd3c8bc43244f9baf5615962100da577",
+            "outcome_sha256": "29221003239264ecc26f7ac20cad4f42dd3d4f416ed78aaef9343ae8eeace99b",
+            "size": [
+              406,
+              103
+            ],
+            "partial": false
+          },
+          "rust": {
+            "sha256": "1d827b6f9c526347b8d958d7240005554ae8a3ef3313e56a384a79984d6ce8f8",
+            "outcome_sha256": "d426ca1ca7a1eebdda614fdcfe39a9c3865ca8027d9b03395c1ddbb2229967ce",
+            "size": [
+              406,
+              103
+            ],
+            "partial": false
+          }
+        },
+        "svg": {
+          "reference": {
+            "sha256": "9e51cbce1911c2190e94c82028a3e20bf937e093253d0cb8dbdcdc32126a099e",
+            "outcome_sha256": "ecaa91c8c581a44f4447bac7db1559a60eaa0c7912d8ee6eee6aeaefdb7ae22e",
+            "size": [
+              406,
+              103
+            ],
+            "partial": false
+          },
+          "rust": {
+            "sha256": "286adeef3a969918fa292b366533c8feb25b5838383b9dce96629bd71fa0bb31",
+            "outcome_sha256": "10fbc954f96dc61f7a052cee4ecd8166957ef1003e6c4e3a7cc4d478b96cbcea",
+            "size": [
+              406,
+              103
+            ],
+            "partial": false
+          }
+        },
+        "jpeg": {
+          "reference": {
+            "sha256": "6c8306dd9935745a3e58a4f7c171ac71ae72274189676c2e48766017b37f54d3",
+            "outcome_sha256": "c4d5d96dcedac0a6dbf45e422680c58ffd7b085f1e5c4c539a1b1854209ed1c0",
+            "size": [
+              406,
+              103
+            ],
+            "partial": false
+          },
+          "rust": {
+            "sha256": "4f9d056a1bb1136af05778c03bb8cc6316339627693bfb035b1938e528de5dca",
+            "outcome_sha256": "90ebc9bf6896e720f8b08669fc9ceb01b4a5653cda38708ddc5976264ed09c8c",
+            "size": [
+              406,
+              103
+            ],
+            "partial": false
+          }
+        },
+        "webp": {
+          "reference": {
+            "sha256": "516268f5c8c95224b9e3068b02826d368366d74459277d2fa9c9e7eaae27a6a5",
+            "outcome_sha256": "5a4e38e3bb10bb2b63abb963862a07afb4a685c39233af43e89745a8747a6711",
+            "size": [
+              406,
+              103
+            ],
+            "partial": false
+          },
+          "rust": {
+            "sha256": "b30218d2cd9df2e8575fd53a443e65a618f7408973838f87ea4520c1c55b7e00",
+            "outcome_sha256": "0e6cc1f1ed6ac56f3f78a249054251980a4fa5226320daa98b1d0b23de706c65",
+            "size": [
+              406,
+              103
+            ],
+            "partial": false
+          }
+        }
+      },
+      "direct_svg": {
+        "reader": "resvg 0.48.1 macOS ARM64",
+        "rgb_sha256": "09f487c126567eb3579f644afd1378557d1efce9401c84c98e3ba3bb8a953e2a",
+        "visible_bbox": [
+          5,
+          7,
+          400,
+          98
+        ]
+      }
+    },
+    "5db1a49efe949ce3d730fda81a4267063492751212ca392450af97d246c9c929": {
+      "reason": "中文字体名按 LOGFONT 的字符集由乱码恢复为宋体。Euclid Symbol 的旧槽位按正式 Unicode 组件还原花括号。空 HOME 下核对层级文字和全部连接线。",
+      "options": {
+        "dpi": 200,
+        "size_hint": null,
+        "backend": "replay"
+      },
+      "commands": {
+        "reference": "b289332244a3c7befb524881f34e89603a5c66863189fd20ac7228704d99776d",
+        "rust": "2004fb65b5d12b3708522ddfae6d37068b33f4da732f9b27169529b6535dc098"
+      },
+      "outputs": {
+        "png": {
+          "reference": {
+            "sha256": "c5491d7a4a0fe2944463e64c65bb8957f2425bfc8e91dc6abedb30252007117f",
+            "outcome_sha256": "aca99d1da44065c6986539c48c3da5c0935b0676db22b439bf805808e356cf18",
+            "size": [
+              928,
+              1083
+            ],
+            "partial": false
+          },
+          "rust": {
+            "sha256": "5c6e85064c8c6b28f9fbb98556d10780ff1aec3f5a6fa64371d487d1fa5866ab",
+            "outcome_sha256": "1a2a10b8eb4bdb35fa619d531f4c33194eb982effb89f21986205bb76de21bdb",
+            "size": [
+              928,
+              1083
+            ],
+            "partial": false
+          }
+        },
+        "svg": {
+          "reference": {
+            "sha256": "b5e8c1bb0b464174b2e2b8716797cc1d1894674791039fcdbe146f05d655e902",
+            "outcome_sha256": "27f5fed56a949b048667d83bb61e4c2b9e6d72d3ca1c75bcbbae48118740c62d",
+            "size": [
+              928,
+              1083
+            ],
+            "partial": false
+          },
+          "rust": {
+            "sha256": "df1b7af55a54bf5bc81301cac618f31b4df5dacbe0c0ac3ac6f830c56703122e",
+            "outcome_sha256": "2f6a9a741dbc207a334d0bdf4eb4be3430c64823b59037080bf5e7f237610f49",
+            "size": [
+              928,
+              1083
+            ],
+            "partial": false
+          }
+        },
+        "jpeg": {
+          "reference": {
+            "sha256": "552e8f51b57bbc4009c240bf0284ebe65a3b06d0ca4a81b17a0d15399a4a8e20",
+            "outcome_sha256": "a741fcda3fdb6879ad5eef57e0163e1f1a731763b1cff073886dac6fc4f20bf2",
+            "size": [
+              928,
+              1083
+            ],
+            "partial": false
+          },
+          "rust": {
+            "sha256": "aec77dc7e3ccb521f047380f979831b8d2f298ead9cfc6bb7146989faa0f7c07",
+            "outcome_sha256": "f3e103598c07e5f01ff3b0051c5c81351f9bea6ea3e00778d929d6cbf8d8e2fb",
+            "size": [
+              928,
+              1083
+            ],
+            "partial": false
+          }
+        },
+        "webp": {
+          "reference": {
+            "sha256": "d43e293847caeac558c18341ff4c082a45699145d2287c8e47b3c8472044d891",
+            "outcome_sha256": "9af95ab057a84fb4db34791388871319678fc31c6baebe6934bc11249c5991a3",
+            "size": [
+              928,
+              1083
+            ],
+            "partial": false
+          },
+          "rust": {
+            "sha256": "fd3d3820a8286b10d88d18f9765caa116baa7555710e0d4342aa6cb9a87cb0e8",
+            "outcome_sha256": "512bb33a8bac24c91780c6b17094c992e1dce3be7eb42fbab6d0433258397bdf",
+            "size": [
+              928,
+              1083
+            ],
+            "partial": false
+          }
+        }
+      },
+      "direct_svg": {
+        "reader": "resvg 0.48.1 macOS ARM64",
+        "rgb_sha256": "9197f81b3430ba9b4e192cce85203a05081642cdc0686e46bb196663ca16dd4e",
+        "visible_bbox": [
+          6,
+          1,
+          920,
+          1083
+        ]
+      }
+    },
+    "7ef6301734a165b69de6374dad6e793bd9b9052db71e7dd0a49d6e7044ec1887": {
+      "reason": "分子示意图从空白恢复。单色画刷按当次文字色及背景色取值，检查 Eu 白底标签、原子位置和连接。独立阅读器显示灰度，文件中的 RGB 记录包含黄色、蓝色和青色。调色板仍报告部分渲染。",
+      "options": {
+        "dpi": 200,
+        "size_hint": null,
+        "backend": "replay"
+      },
+      "commands": {
+        "reference": "a1b27abdb8b53eaa1f588d2c566a3daefe3d7308fa059ea824b4d4d99f062b2d",
+        "rust": "9eaf03dc78f5d1646411669d868ece21141e207e637e63da66c2b2ca646f726f"
+      },
+      "outputs": {
+        "png": {
+          "reference": {
+            "sha256": "c7ef81b926f0025b802d9ca0740713e36a8ea2aad9713ede636d7bbee3437810",
+            "outcome_sha256": "212d6d60a34aa096e1e7bdf9ec34586ffb0fd4d34ad9dd127814685c6f3ccfd4",
+            "size": [
+              1357,
+              1300
+            ],
+            "partial": true
+          },
+          "rust": {
+            "sha256": "05e3a08c3c639ab281dbdf76c4faae6da2b1a567e6c4e0be672d019ea3ec3c02",
+            "outcome_sha256": "26e1de3f3931bc4e3bbc167538e66487eba18d46ff138da09a2b0303ccc2cbc9",
+            "size": [
+              1355,
+              1298
+            ],
+            "partial": true
+          }
+        },
+        "svg": {
+          "reference": {
+            "sha256": "32607c38df3f9c514222885fa8d428011b3c407336a5ec5b4881e927e102d637",
+            "outcome_sha256": "275f1f13992d7be020a7ee4884302f696a9fb76c6f12fc31fc44e286975d49f7",
+            "size": [
+              1357,
+              1300
+            ],
+            "partial": true
+          },
+          "rust": {
+            "sha256": "b6c59312c476a8b39e923dc02b1649dbe0488215c6c1355d1dd0762dbb306870",
+            "outcome_sha256": "a20080442548b1d080221876f2069fd9d9dc76b805e00b50c7873695c647f0d9",
+            "size": [
+              1355,
+              1298
+            ],
+            "partial": true
+          }
+        },
+        "jpeg": {
+          "reference": {
+            "sha256": "c7bbbe381027c2a331889691164309fff03da320a8f0391ea5915bd783be42de",
+            "outcome_sha256": "a32fb49178d6c542a3957e5bc08bd1f04c3d0a8d177e96f9b428d8144efbd901",
+            "size": [
+              1357,
+              1300
+            ],
+            "partial": true
+          },
+          "rust": {
+            "sha256": "f591b5286bb721613f3c469e91befffd2da3270b19d7ee9fdbc491d3ec007d0a",
+            "outcome_sha256": "2ba04624df4010c78b4cc12ab6be0652274532a1482a2eae396c076cb268d185",
+            "size": [
+              1355,
+              1298
+            ],
+            "partial": true
+          }
+        },
+        "webp": {
+          "reference": {
+            "sha256": "404b1c57e4f26a2323cf8357e47274d2f781420b324c0e03b7b93bfd1de8bb97",
+            "outcome_sha256": "186ab5df258aa5148c582a1cd7a25e35cecbae557416429b5f23ad154ec9be0b",
+            "size": [
+              1357,
+              1300
+            ],
+            "partial": true
+          },
+          "rust": {
+            "sha256": "ca5e58ddb51a6fd6d6875cbf09e44f35c2e985ce70a77cd0163d8143dc3128be",
+            "outcome_sha256": "e805024957a27101caf80f85e1f751c24c6be2abb2adf14cc340b009046bdf5d",
+            "size": [
+              1355,
+              1298
+            ],
+            "partial": true
+          }
+        }
+      },
+      "direct_svg": {
+        "reader": "resvg 0.48.1 macOS ARM64",
+        "rgb_sha256": "c34288c9b11977432a4f03bada5e8b5c3e3f901ef5396190025670ad7e62dd93",
+        "visible_bbox": [
+          0,
+          0,
+          1355,
+          1298
+        ]
+      }
+    },
+    "fdc312bc0dbea47df16d3e3e98e2777e4aa537d225a703e3cde0177df56a592a": {
+      "reason": "负向窗口和宿主外框修正，原先仅有侧边一小块图形。检查红帽、白须、脸部及透明外沿。",
+      "options": {
+        "dpi": 200,
+        "size_hint": null,
+        "backend": "replay"
+      },
+      "commands": {
+        "reference": "a3ae0bb9477c63b499bd4bde317c44374a881a2a1e993ae8f35180ebce7b9653",
+        "rust": "36683f648552cd00d4cb512aaaafcee4e8a7638bb4befe1c6fed59b6455b5257"
+      },
+      "outputs": {
+        "png": {
+          "reference": {
+            "sha256": "c91cd204e77ca6aa61a772792dbd55e21f504d1fe0ed817b3b968369a08dda3b",
+            "outcome_sha256": "08114217d3151da1d71d52c6bf4cbe6e393df11a2aa2e7703e2c8c7928c31157",
+            "size": [
+              377,
+              404
+            ],
+            "partial": false
+          },
+          "rust": {
+            "sha256": "fcc330e5f4745b1c80e4b20074375d12fe8599b05a451f8a9ef358c37a6f776a",
+            "outcome_sha256": "08114217d3151da1d71d52c6bf4cbe6e393df11a2aa2e7703e2c8c7928c31157",
+            "size": [
+              377,
+              404
+            ],
+            "partial": false
+          }
+        },
+        "svg": {
+          "reference": {
+            "sha256": "b1ef251a30ee98d522afff5499dd8a9c366abed2936aee19c1c4ce3d8d5949ba",
+            "outcome_sha256": "d9f1e4bbf2bab7a77d4ab1df3c441d97e8c085c9c7620e08da802ac785c6cb1a",
+            "size": [
+              377,
+              404
+            ],
+            "partial": false
+          },
+          "rust": {
+            "sha256": "ad22c5f4379fdfc64f2da5369c2fd2ff7d4a519877233bfadfea6a1ffb314b6a",
+            "outcome_sha256": "d9f1e4bbf2bab7a77d4ab1df3c441d97e8c085c9c7620e08da802ac785c6cb1a",
+            "size": [
+              377,
+              404
+            ],
+            "partial": false
+          }
+        },
+        "jpeg": {
+          "reference": {
+            "sha256": "0013c8e91b78b928f483e22337fa892299930e15a9d7fe655860fb95e9422b5e",
+            "outcome_sha256": "178f410abe622b601f83ee3032b84ceffc3fec7b3d049125e437aa60ec147109",
+            "size": [
+              377,
+              404
+            ],
+            "partial": false
+          },
+          "rust": {
+            "sha256": "5b94617ebc9a990f2333791c1d1ced76da3b1b89e00568648fcd38303a2fe55d",
+            "outcome_sha256": "178f410abe622b601f83ee3032b84ceffc3fec7b3d049125e437aa60ec147109",
+            "size": [
+              377,
+              404
+            ],
+            "partial": false
+          }
+        },
+        "webp": {
+          "reference": {
+            "sha256": "2dcba1cb36aa919fa3fca28617f3ff0766175a182a530f017330fbff517c7cba",
+            "outcome_sha256": "56350b30603d658362b7ec77a386a7cd2486ac5d5656a784c7853ab2e1f5a40d",
+            "size": [
+              377,
+              404
+            ],
+            "partial": false
+          },
+          "rust": {
+            "sha256": "748746d152c5d6ff0f91b551eaa5ba6d50c095b62f5de9424cdb6c0927bbb648",
+            "outcome_sha256": "56350b30603d658362b7ec77a386a7cd2486ac5d5656a784c7853ab2e1f5a40d",
+            "size": [
+              377,
+              404
+            ],
+            "partial": false
+          }
+        }
+      },
+      "direct_svg": {
+        "reader": "resvg 0.48.1 macOS ARM64",
+        "rgb_sha256": "1e33308003bacd9188e47b8c08d240cdbb403787aa7e6b8726820bdb544499a4",
+        "visible_bbox": [
+          1,
+          1,
+          376,
+          401
+        ]
+      }
+    },
+    "74b9db1e11bec2337dfd1ef122de60ddeeb095bd8e0a34db4c051ef2204152ff": {
+      "reason": "Dual 使用普通 GDI 流。8×8 画刷的白色及紫色调色板、网格行列可由源 DIB 核实。旧版白底空框恢复网格，渐变和圆形未变。其他空位图仍报告部分渲染。",
+      "options": {
+        "dpi": 200,
+        "size_hint": null,
+        "backend": "replay"
+      },
+      "commands": {
+        "reference": "fa07959f62604f085b7baed00ffdaef35e2b2f603dfdd2131e9f83b22b861c05",
+        "rust": "d13e78a2e2fbba9383c2a6198b4405dfaa985ec42b8354ef425ddc839e3f955f"
+      },
+      "outputs": {
+        "png": {
+          "reference": {
+            "sha256": "7977afd53b49dcb0c518c9a9c96424a04e3e6373c05cd74189af243d8f1a1cf5",
+            "outcome_sha256": "d47eb9cfb9ffcd832c162847084fc193cfabf16484990551ceb125911eb16e65",
+            "size": [
+              531,
+              531
+            ],
+            "partial": true
+          },
+          "rust": {
+            "sha256": "0cc42d74f887998f960198d7e6ae47fe374e8c0681963f7b3a79f53cb85def60",
+            "outcome_sha256": "80e41fcf9536eab44793f2b53058c6e954ed017c52de1d5d09b7065015d36d8d",
+            "size": [
+              531,
+              531
+            ],
+            "partial": true
+          }
+        },
+        "svg": {
+          "reference": {
+            "sha256": "755f425e75baf34804ca157c50b77a6bf06ba71837967a052d39a9b5a8bcc741",
+            "outcome_sha256": "0624ddeffadd29b7d7315978f9acac7062f65f03d83efbd846e379d881fc3a4d",
+            "size": [
+              531,
+              531
+            ],
+            "partial": true
+          },
+          "rust": {
+            "sha256": "ef96493b5f34630e7442e4b7a269a2ba754ce915030b8b3779862ff930de9a4e",
+            "outcome_sha256": "1957a7a96a84f4b6921abab34396f37d8eaaba9ca55eb43102bd02f9bfdef34d",
+            "size": [
+              531,
+              531
+            ],
+            "partial": true
+          }
+        },
+        "jpeg": {
+          "reference": {
+            "sha256": "4dce4aa04b6b9823a235a289474f3f2482b4c9b559e7d2abc7621030663571f8",
+            "outcome_sha256": "f9759a7ce5b8e5d2575b995a756f66fb9c03a71236e16892e22917bff6a2e2b9",
+            "size": [
+              531,
+              531
+            ],
+            "partial": true
+          },
+          "rust": {
+            "sha256": "ef4eda15c90bc28e5b40697ee0364e9c78d21d31b87b0ed8810655bfaf639582",
+            "outcome_sha256": "918abc5a7a2a0d353a4e2b1e72e204cc0892a2b89b8225ba8a260bc4b95e61c1",
+            "size": [
+              531,
+              531
+            ],
+            "partial": true
+          }
+        },
+        "webp": {
+          "reference": {
+            "sha256": "dfb280918dc805265f81f2f4398355ad26d8b260dd424715871ec5a985abe070",
+            "outcome_sha256": "0ca64a8c94c8a8108a0395eacefdc34b4447a5ed980cdb439a7e32cb6daf2f7e",
+            "size": [
+              531,
+              531
+            ],
+            "partial": true
+          },
+          "rust": {
+            "sha256": "52bb1ec53992d919c91d09b7a3b0cc19303c92d9c6d481e8aea91d5cbf5c2f20",
+            "outcome_sha256": "8204eba96861e1e16d06761899c9bca0b511aa8ee3e319d10753c45091157658",
+            "size": [
+              531,
+              531
+            ],
+            "partial": true
+          }
+        }
+      },
+      "direct_svg": {
+        "reader": "resvg 0.48.1 macOS ARM64",
+        "rgb_sha256": "19cbdcf12913aa93de9e1202b6f29b562726b6381c0c5421fdf09aa09661d58f",
+        "visible_bbox": [
+          0,
+          0,
+          531,
+          531
+        ]
+      }
+    },
+    "42f307cf29c684bf0a5b9b1875718285b6370cfc9a0a5030689ae5c2030c37db": {
+      "reason": "Dual 使用普通 GDI 流，旋转矩形的笔刷来自黑白 DIB，原版该处留白。独立阅读器选取另一绘制流呈红色，本库保留 GDI 原色。核对蓝、绿矩形，其他空位图仍报告部分渲染。",
+      "options": {
+        "dpi": 200,
+        "size_hint": null,
+        "backend": "replay"
+      },
+      "commands": {
+        "reference": "5c0fe6b9a6706862995fc153709b3a08e0b93c15dc0ce620d4e0d4af2d4786d0",
+        "rust": "eb703d098817a9e5f0dcfd3bbf81ddf54a67316e18db15611985e131a641c941"
+      },
+      "outputs": {
+        "png": {
+          "reference": {
+            "sha256": "ef157396c8c33e4acc1b029272a2a7de9c239810e2a82f21b97f54139575b202",
+            "outcome_sha256": "6789f82d1ba6cd319ee9c576558b0c1f96b76a051a7e89a5b886c2965bca153e",
+            "size": [
+              531,
+              531
+            ],
+            "partial": true
+          },
+          "rust": {
+            "sha256": "f3236448825c511fabe0ede612c9a795edaa6b279ae1ac7570c395baf967a898",
+            "outcome_sha256": "f20651a15a051c2cdd420fffae23a48b8d9ce25501ba320d20a42c2328983723",
+            "size": [
+              531,
+              531
+            ],
+            "partial": true
+          }
+        },
+        "svg": {
+          "reference": {
+            "sha256": "64a3d84b83197e92ffdb5f32bf6630192afe0cf3da1e19319505fefa3f0cbb96",
+            "outcome_sha256": "37fad0ebd3209b186097bce18aaf284b478308f1a33602e206d75314bf7346d9",
+            "size": [
+              531,
+              531
+            ],
+            "partial": true
+          },
+          "rust": {
+            "sha256": "e9582fcad8f3789f3c1d0299ef4a8b5f27ad94a13d605eb4e9c7dccd0e21aa46",
+            "outcome_sha256": "51ec9e98fcd48d1cb6a3b8f08aa1242c27b8f45cc218ecea469549aa7748c7b4",
+            "size": [
+              531,
+              531
+            ],
+            "partial": true
+          }
+        },
+        "jpeg": {
+          "reference": {
+            "sha256": "40add441f2b0416d8033b6b820309b89342607294d95ef2e2ccff39b10338d7a",
+            "outcome_sha256": "1535eea8baa6a1cbd650f1db08f1fccd9e1443d9415d877d639688d6c939189f",
+            "size": [
+              531,
+              531
+            ],
+            "partial": true
+          },
+          "rust": {
+            "sha256": "4db80f31348ec7591d56085a4fffffadecf7c71812e1f57693da42391e326c71",
+            "outcome_sha256": "d3f5cd6db081c2eddb6515a189d879111317d256c7971767757ef02347ca906c",
+            "size": [
+              531,
+              531
+            ],
+            "partial": true
+          }
+        },
+        "webp": {
+          "reference": {
+            "sha256": "41a51ebe12ee9d7d9a918f891b72cc8c387711675fcae45c96aad7af32e9b225",
+            "outcome_sha256": "6b88cfc1c72c98149ff5b83f1b7007640bebc38581224c97411483a8b91e7972",
+            "size": [
+              531,
+              531
+            ],
+            "partial": true
+          },
+          "rust": {
+            "sha256": "7554ca263421bbc742611c2716310d4e09853a0003ed64ce084780adc81b24e1",
+            "outcome_sha256": "526525e1f9c85d3120e6532584dd353061b8c5f1709c6fe896e61a812d2ae778",
+            "size": [
+              531,
+              531
+            ],
+            "partial": true
+          }
+        }
+      },
+      "direct_svg": {
+        "reader": "resvg 0.48.1 macOS ARM64",
+        "rgb_sha256": "3e76e30ae5343d064350b6d3243fdaafb144c94b1a73e21a04d1cd7c1b0976b1",
+        "visible_bbox": [
+          2,
+          0,
+          531,
+          531
+        ]
+      }
+    }
+  },
+  "generated": {
+    "42f307cf29c684bf0a5b9b1875718285b6370cfc9a0a5030689ae5c2030c37db": {
+      "reason": "Dual 使用普通 GDI 流，旋转矩形的笔刷来自黑白 DIB，原版该处留白。独立阅读器选取另一绘制流呈红色，本库保留 GDI 原色。核对蓝、绿矩形，其他空位图仍报告部分渲染。 另验 128×96 尺寸提示，原有小尺寸裁切保持。",
+      "options": {
+        "dpi": 200,
+        "size_hint": [
+          128,
+          96
+        ],
+        "backend": "replay"
+      },
+      "commands": {
+        "reference": "c119997e1002e47c014a5b2a1a6d7b22dc1bb40decb13b610e094efc3610bc1f",
+        "rust": "ebb43d28e4c2fa832f1e59279519b533df242064ed33c7668c38d68b77c66b71"
+      },
+      "outputs": {
+        "png": {
+          "reference": {
+            "sha256": "389ca907dca65b64568d151d78759b9b7debac64769ccd77c2492ec46a85dca1",
+            "outcome_sha256": "aad7b105f60f06f0d3af73d4cb2d8661b88b1208e3ec3a864b71f1d8799fbc84",
+            "size": [
+              128,
+              96
+            ],
+            "partial": true
+          },
+          "rust": {
+            "sha256": "948355f27a5245d8a876298313e71235ee12afe6103b5abb6fb75916f19df339",
+            "outcome_sha256": "d3670249271bf3ac6995eb86eb6aa2a0401421dfe5b1a20050607297ae69178b",
+            "size": [
+              128,
+              96
+            ],
+            "partial": true
+          }
+        },
+        "svg": {
+          "reference": {
+            "sha256": "4358b7d6ef12ccc9eba8772a6c23bd41d8e63e06b5a4b162b08d891bc4507463",
+            "outcome_sha256": "5d639c9864d3676f15555db03dd9e921683f7fb0c7ddbf84bb035f29d5366dd4",
+            "size": [
+              128,
+              96
+            ],
+            "partial": true
+          },
+          "rust": {
+            "sha256": "346d32bf96b15d3ee90245d4fb74acbad5136a92f93a8d40d4dfd9762c1aba70",
+            "outcome_sha256": "1c6c325ed806d824d2724b399c361d190d780514c917aae7b052f3c12fdc247d",
+            "size": [
+              128,
+              96
+            ],
+            "partial": true
+          }
+        },
+        "jpeg": {
+          "reference": {
+            "sha256": "b99d0a2103da5ed787d0c28345c6ab58965d30da6321365f32c300e82c9d0d6c",
+            "outcome_sha256": "2a0d1c4987a77dedff082b1dce2a8da003057b6b2d8aee259b28aad77570e652",
+            "size": [
+              128,
+              96
+            ],
+            "partial": true
+          },
+          "rust": {
+            "sha256": "132ad40b9ae10e9aa3d9f2942a2e2f6a4acea63da746e037a10646841c6468b2",
+            "outcome_sha256": "3eecf81ada32646551699bf37bb0894c6d3c18e3eeed658d93766188ff281ff3",
+            "size": [
+              128,
+              96
+            ],
+            "partial": true
+          }
+        },
+        "webp": {
+          "reference": {
+            "sha256": "860e4d1f044a88c5adb672fff388f334922e68e162ae0967d94677b2fae19197",
+            "outcome_sha256": "2012c9b7227b1e14f98dc3017cf6812844f9fced995c70d9bcc6c4163b5067c5",
+            "size": [
+              128,
+              96
+            ],
+            "partial": true
+          },
+          "rust": {
+            "sha256": "95ee99ab50a39c81e6a226184e3d9ebd162ad5ad7cf813f4621db680f9c5c5f9",
+            "outcome_sha256": "c6b43e5889a8eb61bd9665e011b55e729593aa0760b481d0d63bcf43fefe001a",
+            "size": [
+              128,
+              96
+            ],
+            "partial": true
+          }
+        }
+      },
+      "direct_svg": {
+        "reader": "resvg 0.48.1 macOS ARM64",
+        "rgb_sha256": "b616d350c86124a44b504a1d80f4aba25b92d801eac67f43bc51ee5d2b700a1f",
+        "visible_bbox": [
+          0,
+          0,
+          128,
+          96
+        ]
+      }
+    },
+    "74b9db1e11bec2337dfd1ef122de60ddeeb095bd8e0a34db4c051ef2204152ff": {
+      "reason": "Dual 使用普通 GDI 流。8×8 画刷的白色及紫色调色板、网格行列可由源 DIB 核实。旧版白底空框恢复网格，渐变和圆形未变。其他空位图仍报告部分渲染。 另验 128×96 尺寸提示，原有小尺寸裁切保持。",
+      "options": {
+        "dpi": 200,
+        "size_hint": [
+          128,
+          96
+        ],
+        "backend": "replay"
+      },
+      "commands": {
+        "reference": "bb5e781afbc44f38b410910de979aa8bc34ef88d7674dbdfe86e7712ed0ca082",
+        "rust": "524d3741ea7338e96e295fbf24adc333b23c52e107b1e2d7480e97859a659873"
+      },
+      "outputs": {
+        "png": {
+          "reference": {
+            "sha256": "49781b03b561d781a5ee816f1187b23f95992ddeeff4ee8140c318a2b1a916f8",
+            "outcome_sha256": "c2a0e6455d8ddbf959af4bd688bee7debc6b0dea64f203870474596443fae17a",
+            "size": [
+              128,
+              96
+            ],
+            "partial": true
+          },
+          "rust": {
+            "sha256": "5442a55a6fd8e8d2be71735c4e6e8aa10fb57dff9c16c4f016f379148e6cb7a4",
+            "outcome_sha256": "bcc66c1903d40f30515054a833191bb6935ba591464d0233494a8568792b3b13",
+            "size": [
+              128,
+              96
+            ],
+            "partial": true
+          }
+        },
+        "svg": {
+          "reference": {
+            "sha256": "6d33880d667888bf02a648551a1fa1a46dce5d44ffa7dff0d557c9c1f8569a0c",
+            "outcome_sha256": "782e7673faf6002c7a5916b396a5b69ff5e5f28879f543b3ea981e8284cacdeb",
+            "size": [
+              128,
+              96
+            ],
+            "partial": true
+          },
+          "rust": {
+            "sha256": "dd827ad48158e4c5af5da7ec121c67db037d88aeaf808756ad04cdd466588634",
+            "outcome_sha256": "e2f888ea500587ac316041b63008bf07d2b10ae0e50c7ab6fb5c6be7ec977a4e",
+            "size": [
+              128,
+              96
+            ],
+            "partial": true
+          }
+        },
+        "jpeg": {
+          "reference": {
+            "sha256": "cd29e20416e941f019624060901463b0fd86db9d1a12457f7a2618cfe5e4f1eb",
+            "outcome_sha256": "bfadd102a344e67146d9f4c9f323286c1afeab85a9a1eac6899065693ec74d1d",
+            "size": [
+              128,
+              96
+            ],
+            "partial": true
+          },
+          "rust": {
+            "sha256": "d9bd0cee6bec50eabdd08e40a48df7ce55b1209609ab18ca5b7956d1f740ce57",
+            "outcome_sha256": "70b1c9802c75cc1c26b7a9dd1f180fcbacac46d6645034145f395d69f6dea488",
+            "size": [
+              128,
+              96
+            ],
+            "partial": true
+          }
+        },
+        "webp": {
+          "reference": {
+            "sha256": "e018633ffe860f9976d3ad9bd9ba52122fa082cc90eee3f74d67ce4d52bb3b71",
+            "outcome_sha256": "cfc551a32824e315fa520736101dea66e7e355e1958134f933f15c3051f6c5f2",
+            "size": [
+              128,
+              96
+            ],
+            "partial": true
+          },
+          "rust": {
+            "sha256": "a74057478d6714a56c51996648327bb0e65f095417459ae7ec50e4b0d5ae0847",
+            "outcome_sha256": "3582488d9f88affe7cfb8fa985041e3ff1bace8aee5172b00c9f55a4cde611e4",
+            "size": [
+              128,
+              96
+            ],
+            "partial": true
+          }
+        }
+      },
+      "direct_svg": {
+        "reader": "resvg 0.48.1 macOS ARM64",
+        "rgb_sha256": "34d5796a3a0ae187e6b7aac42887959d877dcbd5df66bb95fa7b23cd5ce24645",
+        "visible_bbox": [
+          0,
+          0,
+          128,
+          96
+        ]
+      }
+    }
+  }
+}

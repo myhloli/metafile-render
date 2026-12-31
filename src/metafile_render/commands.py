@@ -35,13 +35,6 @@ class TextAlignment:
     horizontal: Literal["left", "center", "right"] = "left"
     vertical: Literal["top", "bottom", "baseline"] = "top"
 
-    @classmethod
-    def from_gdi(cls, value: int) -> TextAlignment:
-        """仅在回放边界将 GDI 对齐标志转换为内部语义。"""
-        horizontal: Literal["left", "center", "right"] = "center" if value & 6 == 6 else "right" if value & 2 else "left"
-        vertical: Literal["top", "bottom", "baseline"] = "baseline" if value & 24 == 24 else "bottom" if value & 8 else "top"
-        return cls(horizontal, vertical)
-
 
 @dataclass(frozen=True, slots=True)
 class DrawTextCommand:

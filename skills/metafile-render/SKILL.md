@@ -12,16 +12,16 @@ integrating into an application or inspecting structured diagnostics.
 ## Prepare
 
 Use an existing suitable Python environment where possible. The package supports
-Python 3.10–3.14 on Linux, macOS, and Windows. Install it into the selected
+GIL-enabled CPython 3.11–3.14 on Linux, macOS, and Windows. Install it into the selected
 environment if needed:
 
 ```bash
-python -m pip install metafile-render
+python -m pip install /path/to/metafile-render
 python -m metafile_render --version
 ```
 
-Pillow and pyclipper are installed as dependencies. Office and external conversion
-programs are not required. Use the selected interpreter for all commands;
+The checkout builds an abi3 binding with Rust 1.98 or newer. The Rust CLI
+can also run directly without Python. No Office, Pillow or pyclipper is required. Use the selected interpreter for all commands;
 `python -m metafile_render` avoids depending on a console script from another
 environment. Examples below assume an existing `input.emf`; WMF works the same way.
 
@@ -39,7 +39,7 @@ use PNG. Choose a new output name when the default destination already exists.
 | PNG | Default raster output; preserves transparency with `replay`. |
 | SVG | Browser-friendly, self-contained output with embedded images; some operations become raster content, so it is not necessarily fully vector. |
 | JPEG | Opaque raster output with a white background; API name is `jpeg`, while CLI accepts `.jpg` and `.jpeg`. |
-| WebP | Lossy raster output that preserves transparency with `replay`; requires a Pillow build with WebP encoding support. |
+| WebP | Lossy raster output that preserves transparency with either backend setting. |
 
 - Omitted DPI means **200 for every format, including SVG**. Explicit DPI must be
   an integer from 1 through 1200.
@@ -47,11 +47,9 @@ use PNG. Choose a new output name when the default destination already exists.
   pixel dimensions. It takes precedence over file/DPI-derived dimensions and is
   useful for WMF files without physical dimensions. Canvas limits can reduce the
   actual dimensions; report the result rather than assuming the requested size.
-- Keep `backend="auto"` unless the task needs portable replay or transparency in
-  PNG/WebP, in which case select `replay`. SVG always uses replay. With `auto`,
-  eligible Windows raster conversions prefer native GDI; other platforms use
-  replay. Native GDI outputs an opaque white background. Replay preserves source
-  transparency; it does not remove white content painted by the source.
+- `auto` and `replay` use the same Rust engine on all platforms. Both
+  preserve source transparency in PNG and WebP. White content painted by the
+  source remains white.
 
 ## Convert with the CLI
 
@@ -129,7 +127,7 @@ File operations can independently raise `OSError`.
 
 `partial=True` means content was approximated or skipped. Deliver the usable
 output with the relevant limitations, and preserve diagnostic codes when further
-investigation is needed. `font_substituted` and `native_backend_fallback` alone
+investigation is needed. `font_substituted` alone
 do not mark a result as partial. Fonts come from the system; installing the source
 document's fonts may improve text fidelity. Even `partial=False` does not certify
 pixel-identical reproduction.

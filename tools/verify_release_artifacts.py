@@ -42,7 +42,14 @@ def verify_wheel(wheel: Path, expected_version: str | None = None, *, allow_loca
         metadata = BytesParser().parsebytes(archive.read(metadata_names[0]))
         wheel_metadata = BytesParser().parsebytes(archive.read(wheel_names[0]))
         assert metadata["Name"] == "metafile-render" and metadata["Version"] == version, wheel.name
+        from packaging.requirements import Requirement
         from packaging.specifiers import SpecifierSet
+
+        for value in metadata.get_all("Requires-Dist", []):
+            marker = Requirement(value).marker
+            assert marker is not None and "extra ==" in str(marker), f"Unexpected runtime dependency: {value}"
+        retired = tuple(f"metafile_render/{folder}/" for folder in ("gdi", "emfplus", "backends", "fonts"))
+        assert not any(name.startswith(retired) for name in members), "Retired renderer found in wheel"
 
         assert SpecifierSet(metadata["Requires-Python"]) == SpecifierSet(">=3.11,<3.15"), wheel.name
         assert wheel_metadata["Root-Is-Purelib"] == "false", wheel.name

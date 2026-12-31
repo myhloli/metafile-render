@@ -21,16 +21,11 @@ For installation and a first conversion, start with the
 
 ## Requirements
 
-GIL-enabled **CPython 3.11–3.14** on the supported native-wheel platforms. No Office installation or
-external conversion executable is required. The runtime dependencies are:
-
-| Python | Pillow | pyclipper |
-| :--- | :--- | :--- |
-| 3.11–3.13 | `>=11.0.0` | `>=1.3.0.post6,<2` |
-| 3.14 | `>=12.0.0` | `>=1.4.0,<2` |
-
-Compatible installed dependencies can be retained; these ranges do not pin a
-fresh installation to older releases.
+The [Rust library and CLI](../rust/core/README.md) require Rust 1.98 or newer
+to build. The standalone executable has no Python dependency. The optional
+binding targets GIL-enabled CPython 3.11–3.14 and has no third-party Python
+runtime dependencies. Source builds require Rust. Pillow and the original
+clipping implementation are used only by developer tests and reference tools.
 
 ## Python API
 
@@ -44,7 +39,7 @@ try:
         output_format="svg",
         dpi=None,  # defaults to 200 for every output format
         size_hint=None,
-        backend="auto",  # use "replay" to force the portable engine
+        backend="auto",  # "replay" selects the same portable engine
     )
 except MetafileError as error:
     print(error.code, str(error))
@@ -58,7 +53,7 @@ else:
 `render_metafile(data: bytes, *, output_format="png", dpi=None, size_hint=None, backend="auto")`
 returns a `MetafileRenderResult`. Omitted or `None` DPI means **200 DPI for SVG,
 PNG, JPEG, and WebP**. An explicit `dpi` must be an integer from 1 through 1200;
-`size_hint`, when supplied, is a pair of positive integer pixel dimensions, useful
+`size_hint`, when supplied, is a pair of positive unsigned 64-bit pixel dimensions, useful
 for standard WMF images without physical dimensions. Resource limits may reduce
 the actual canvas size.
 
@@ -71,7 +66,7 @@ Work units count drawing commands plus their clip operations. The actual canvas
 satisfies both the canvas limits and `width * height * work_units <= 512_000_000`.
 The `canvas_downscaled` warning reports requested and actual dimensions and the
 budget reason. Downscaling alone does not set `partial`; existing content warnings
-remain. All formats and native/replay backends use this sizing policy. DPI metadata
+remain. All formats use this sizing policy. DPI metadata
 keeps the requested value, as with existing canvas downscaling. Input limits and
 workloads that cannot fit even a 1×1 canvas still raise resource-limit errors.
 
@@ -124,7 +119,7 @@ metafile-render --version
 | `input` | Required source WMF or EMF path |
 | `-o`, `--output` | Required destination path; its extension selects the format |
 | `--dpi` | Integer from 1 to 1200; defaults to 200 |
-| `--size WIDTH HEIGHT` | Two positive integer pixel dimensions, subject to canvas limits |
+| `--size WIDTH HEIGHT` | Two positive unsigned 64-bit pixel dimensions, subject to canvas limits |
 | `--backend` | `auto` (default) or `replay` |
 | `--force` | Replace an existing output file |
 | `--version` | Print the installed package version and exit |
@@ -144,17 +139,14 @@ individual diagnostic fields.
 
 Supported output format strings are `svg`, `png`, `jpeg`, and `webp`.
 Replay preserves transparency in PNG and WebP; JPEG uses a white background at
-quality 90. Native GDI produces opaque white-background images. WebP uses lossy
-quality 90, method 4. PNG/JPEG include the selected DPI metadata; WebP uses DPI
+quality 90. WebP uses lossy
+quality 90. PNG/JPEG include the selected DPI metadata; WebP uses DPI
 for pixel dimensions without adding EXIF resolution metadata.
 SVG is self-contained, with embedded images and a PNG fallback in metadata.
-Some raster operations require a raster image wrapped in SVG. SVG dimensions
+Some raster operations and compound even-odd clips use a raster image wrapped in SVG to preserve transparent holes in older readers. SVG dimensions
 also default to 200 DPI; embedded fallback images may use up to 2× sampling.
 Their existing 96 × sampling-factor PNG display-density metadata is independent
 of the API’s DPI-to-pixel calculation.
-
-WebP output requires a Pillow build with WebP encoding support, as provided by its
-standard wheels; an unavailable encoder raises `MetafileUnsupportedError`.
 
 SVG uses `data-metafile-render="wmf-emf"`, PNG metadata ID
 `metafile-render-raster-fallback`, and local clip IDs `metafile-render-clip-N`.
@@ -163,45 +155,51 @@ accepting externally supplied SVG should validate its structure independently.
 
 ## Backend selection
 
-`backend="auto"` (the default) keeps SVG on the portable replay engine, including
-its embedded PNG fallback. PNG/JPEG/WebP prefer Pillow’s native GDI renderer on
-Windows and use replay elsewhere. `backend="replay"` forces portable replay on
-all platforms, useful for transparent output and reproducible backend selection.
-
-EMF+ Only and standard WMF without a placeable header go directly to replay:
-Pillow’s GDI backend cannot reliably render those streams. Dual uses the EMF
-stream and is never drawn twice. Native success does not require the replay
-engine to understand every drawing record.
-
-Known record boundaries, payloads and fixed resource limits are checked before
-native rendering. Native capability/load failures produce an informational
-`native_backend_fallback` diagnostic and retry with replay. Switching backends
-does not by itself set `partial=True`. Native GDI returns white-background RGB;
-this package does not infer transparency by removing white pixels. No automatic
-pixel comparison or blank-image heuristic is used to certify native fidelity.
-Pillow 11.0 and later use an isolated instance-size adapter to render directly
-into the bounded target canvas; calls are serialized around Pillow’s shared WMF
-handler. The native path is GDI, not a new GDI+ backend.
+Both `backend="auto"` and `backend="replay"` select the Rust engine. The
+options are retained for existing callers. Windows no longer invokes Pillow's
+GDI backend. PNG and WebP now preserve transparency on Windows too. The
+`native_backend_fallback` diagnostic belonged to the retired backend. A file
+that previously depended on a Windows-specific record may produce a partial
+render or a structured error. Check diagnostics before accepting the result.
 
 ## Rendering and fonts
 
 Placeable and standard WMF and common EMF drawing records are supported.
+For scalable WMF, the placeable frame supplies the playback viewport. Without
+a frame or explicit viewport the first usable window supplies its dimensions.
+Explicit viewports still win. The sign of the window controls axis direction.
+Supported fills include PATCOPY in PATBLT and source-free DIBBITBLT, plus
+uncompressed 8×8 two-color RGB and monochrome DIB brushes. SVG stores the
+pattern area as a clipped PNG so labels and outlines remain vector elements.
+GDI strings honor multibyte advance arrays. For Symbol and Euclid Symbol, narrow bytes
+and wide F020–F0FF slots use the Adobe Symbol mapping bundled with the library.
+Bracket pieces use their Unicode 3.2 code points. If strict Shift-JIS decoding
+fails, valid Windows-31J text can supply additional Japanese characters.
+When the requested East Asian face is missing on macOS, the font search includes
+the system Arial Unicode file. Font availability still varies by machine.
+
 EMF+ Only supports bounded object definitions (including continued objects), solid
 brushes and pens, paths, basic shapes, world/page transforms, Save/Restore and
 containers, rectangle/path clipping, compressed PNG/JPEG and common 24/32-bit
 RGB/ARGB/PARGB bitmaps, and horizontal Unicode strings with basic alignment.
 Unicode driver strings support explicit positions; glyph-index text is skipped.
-Only files also replay EMF drawing inside GetDC intervals. EMF+ Dual retains its
-existing EMF fallback path and does not draw both streams.
+Only files replay ordinary EMF drawing inside GetDC intervals in device
+coordinates. Dual uses one stream. It normally uses the EMF fallback. When
+the only records between the header and EOF are comments containing EMF+
+drawing, the EMF+ stream is used with the physical frame. Embedded metafile
+images honor their declared type including EMF+ Only and support source
+cropping. Simple rectangular regions and intersections are supported.
 
 The portable EMF+ engine prioritizes usable content over pixel-identical GDI+ reproduction:
 
-- Linear gradients use the start color; path gradients use the center color;
-  hatch brushes use the foreground color. Texture fills without a representative
-  color are skipped.
+- Tiled two-color path fills support centered, axis-aligned ellipses described
+  by four cubic quadrants, including up to 4096 ordered blend positions.
+  Other path gradients use the center color. Linear gradients use the start
+  color. Hatch brushes use the foreground color. Texture fills without a
+  representative color are skipped.
 - Font substitutions, text spacing, antialiasing and bitmap sampling can differ
   from native GDI+. Advanced wrapping, trimming and text formatting are approximated.
-- Complex Region objects, cardinal splines, nested metafile images, glyph-index or
+- Complex regions, cardinal splines, embedded WMFs, glyph-index or
   vertical text, image effects and custom caps are not fully implemented.
 - SourceCopy uses SourceOver. Non-default quality settings use the existing renderer.
 - Unsupported objects replace their slots with an unavailable object; stale objects
@@ -214,16 +212,19 @@ raise `MetafileUnsupportedError`. Malformed structures and resource overflows
 continue to raise their specific errors. This is not complete GDI+ compatibility.
 
 Font lookup uses installed system fonts and common aliases, trying matching
-bold/italic styles before the regular face, then Pillow's default font.
+bold/italic styles before the regular face, then the embedded Aileron fallback.
 `font_substituted` informational diagnostics identify replacements at their source
 record; font substitution alone does not change `partial`. Install the fonts used by the source document for closer text fidelity;
-glyph coverage and measurements can vary across systems. Font files are not bundled.
+glyph coverage and measurements can vary across systems. The fallback has limited glyph coverage.
 
 ## Resource limits
 
 Fixed budgets bound input bytes, record and object counts, nesting, geometry,
 embedded images, and rendering work. Input is limited to 128 MiB; generated SVG
-is limited to 64 MiB; the canvas is limited to 8192 per side and 16 million pixels.
+is limited to 64 MiB. The canvas is limited to 8192 per side and 16 million pixels.
+Nested EMFs allow four levels and at most 64 child documents in total.
+The tree shares cumulative limits on object bytes, decoded images, commands,
+points and clips. Nested raster work is also capped at 512 million pixel operations.
 
 ## Development
 
@@ -242,72 +243,34 @@ uv pip install --python .venv/bin/python -e ".[dev]"
 ```
 
 On Windows, the virtual environment interpreter is `.venv\Scripts\python.exe`.
-CI tests CPython 3.11–3.14 on Linux, macOS, and Windows, plus minimum dependency
-combinations on Linux and Windows. Windows jobs exercise real GDI rendering.
-Core replay tests explicitly select the replay backend. CI also checks static
-types and installs native wheels in environments without MinerU. Rust is required
-for source development and builds; there is no optional-compilation mode.
-Real EMF test images are read from a test-only presentation package dependency.
+CI targets CPython 3.11–3.14 on Linux, macOS and Windows. It checks the Rust
+library in isolation and verifies the installed extension and CLI in a clean
+environment. The optional test dependencies provide image decoding and real
+presentation icons.
+
+```bash
+cargo test --manifest-path rust/Cargo.toml --locked --release -p metafile-render
+cargo check --manifest-path rust/Cargo.toml --locked -p metafile-render --no-default-features
+cargo clippy --manifest-path rust/Cargo.toml --locked --workspace --all-targets -- -D warnings
+```
 
 ## Internal architecture
 
-The stable API returns public result/diagnostic models. Header inspection and a
-shared bounded record iterator feed separate WMF/EMF record handlers and EMF+
-playback. A replay context owns source locations, input budgets and diagnostics;
-GetDC state changes are isolated in a GDI bridge. Drawing commands use tagged
-image payloads and named text alignment instead of backend-specific placeholders.
+`rust/core` contains a standalone Rust crate. Header validation selects WMF,
+EMF, EMF+ Only or the EMF stream of Dual. A per-document context counts records,
+coordinates, objects, clips, image bytes and work. Typed paths, text, images
+and clear operations retain their input locations. Both vector serialization
+and raster playback use those commands. Glyph outlines, scan conversion,
+boolean operations, resampling and encoding run inside the crate. Font lookup
+uses a shared read-only index and a bounded per-call cache.
 
-Raster, SVG, bitmap, text, path and compositing modules share a render session.
-It reuses decoded images and clip masks with a **64 MiB per-conversion LRU limit**,
-returns independent copies before mutations, and releases cached images at the
-end of conversion. Input budgets and conservative render-work checks apply even
-on cache hits. Fill and stroke share flattened paths. Raster supersampling and
-SVG fallback selection use the same clip-aware work estimator.
-
-Common EMF PolylineTo and PolyBezierTo records use the required Rust kernel
-for batched point decoding, validation and affine transformation. Input point
-budgets are checked before native allocation. Python retains GDI state, current
-positions, path construction and diagnostics; exceptional records follow the
-existing Python path. No public rendering-backend parameter changes are needed.
-
-Native wheels use PyO3's CPython 3.11 stable ABI (`abi3-py311`). The Python
-installation floor and wheel ABI floor are both 3.11. Free-threaded CPython,
-PyPy and Python 3.10 are outside this release policy.
-
-The release gate requires exactly these five native wheels:
-
-| Platform | Wheel platform tag |
-| --- | --- |
-| Linux x86-64, glibc 2.28+ | `manylinux_2_28_x86_64` |
-| Linux aarch64, glibc 2.28+ | `manylinux_2_28_aarch64` |
-| Windows x64 | `win_amd64` |
-| Windows ARM64 | `win_arm64` |
-| macOS 14+ arm64 | `macosx_14_0_arm64` |
-
-Pure Python wheels and source distributions are not published. Developers can
-build from source with Rust, but compilation failure is fatal. Both Python and
-Rust still participate in parsing and rendering; native-only means the extension
-is required, not that Python orchestration has been rewritten.
-
-The old build-mode and compute-backend environment switches have been removed.
-The loader raises on missing, damaged or incompatible extensions, and public
-rendering checks the required extension for every valid format/backend route.
-The private `_native_points.backend_info()` reports the actual loaded module,
-protocol, build profile, point invocation counts, and `rop_calls` / `rop_bytes`.
-The public `backend="auto"` /
-`backend="replay"` drawing choice remains independent and unchanged.
-
-The native kernel handles ordinary EMF Polyline/Polygon point batches as well as
-the supported To records. ROP operations use a separate byte kernel; clipping,
-alpha handling, and drawing order remain in the existing renderer. The private
-extension protocol is 3, so a source update requires rebuilding an older binary.
-WMF object allocation preserves the first free handle using an unused-slot
-frontier and a min-heap of recycled handles.
-
-Windows ARM64 installation follows DocVortex's dependency policy: `pyclipper`
-may need a source build because no compatible wheel is currently available;
-its CI jobs configure the ARM64 MSVC toolchain and test regular dependency
-resolution. Intel macOS and musl are not published native targets.
+`rust/src` provides the PyO3 extension using abi3-py311. Rebuild older
+extensions after a source update. The private protocol is 4. The extension
+releases the GIL during Rust parsing and rendering. The Python package maps
+parameters, results, diagnostics and exceptions and provides its existing
+command line. Private parser snapshots are intended for regression tooling.
+The former Python renderer, state machine and platform-specific backends have
+been removed. The Rust package has no binding dependency when used by itself.
 
 ## Benchmarks and fixtures
 
@@ -349,17 +312,22 @@ controls separate and records per-case samples and actual Release Rust execution
 python tools/benchmark_corpus_pair.py --corpus /path/to/corpus --reference /path/to/baseline --before-source /path/to/before --after-source /path/to/after --output /path/to/new/paired-results
 ```
 
-Large replay canvases use bounded source-alpha regions for compositing and
-binary-mask coverage regions for opaque solid fills and strokes. The full canvas,
-geometry, clipping and resource budgets remain the same. The selected regions
-also bound temporary crop storage. See the [third-round plan](optimization-round3-plan-2026-10-25.md)
-and [third-round report](optimization-round3-report-2026-10-25.md).
+For comparisons against v0.4.2 use the [migration procedure](rust-migration.md).
+It checks parsed records, error behavior and SVG structure, then decodes the
+raster outputs. The older timing tools above require identical encoded bytes
+and are suitable for comparisons within a single encoder generation.
 
 ## Publishing
 
-Releases use PyPI Trusted Publishing. Configure the PyPI pending publisher with
-project `metafile-render`, owner `myhloli`, repository `metafile-render`, workflow
-`publish.yml`, and environment `pypi`. Publishing a GitHub Release such as `v0.4.0`
-runs tests, verifies that the tag matches the package version, builds the wheel
-matrix, requires exactly the five native release wheels, and uploads them through
-OIDC. Pure Python wheels and source distributions are excluded from the release.
+Push the reviewed commit to main and wait for all CI jobs to pass. Tag that
+exact commit with the version shared by the Python binding, the extension and
+the Rust core. Run the Publish workflow manually on the stable tag, for example
+`gh workflow run publish.yml --ref v1.0.0`. It verifies the tag and takes the
+five approved wheels directly from successful main CI for that commit. PyPI
+Trusted Publishing uses the `myhloli/metafile-render` repository, `publish.yml`
+and the `pypi` environment. Only the wheels go to PyPI.
+
+Each platform downloads its public wheel, verifies it against the approved
+bytes and installs it in isolation. Attach the five wheels, five CLI archives,
+offline Rust SDK and SHA256SUMS to the GitHub Release after verification.
+Publishing a GitHub Release by itself does not trigger a PyPI upload.

@@ -6,3 +6,9 @@ include tools/*.py
 include setup.py
 include rust/Cargo.toml rust/Cargo.lock rust/build.rs
 recursive-include rust/src *.rs
+
+include rust/core/Cargo.toml rust/core/LICENSE rust/core/README.md
+recursive-include rust/core/src *.rs
+recursive-include rust/core/tests *.rs *.emf *.wmf *.jsonl
+recursive-include rust/core/fonts *.otf NOTICE Pillow-LICENSE Adobe-Symbol.txt
+recursive-include rust/core/examples *.rs

@@ -40,6 +40,18 @@ jobs:
         env:
           CIBW_ARCHS: ${{ matrix.arch }}
           MACOSX_DEPLOYMENT_TARGET: ${{ matrix.deployment }}
+      - name: Build and test the standalone Rust CLI
+        run: |
+          cargo test --manifest-path rust/Cargo.toml --locked --release -p metafile-render
+          cargo build --manifest-path rust/Cargo.toml --locked --release -p metafile-render
+          python tools/package_cli.py ${{ matrix.name }} standalone
+        env:
+          MACOSX_DEPLOYMENT_TARGET: ${{ matrix.deployment }}
+      - uses: actions/upload-artifact@v6
+        with:
+          name: cli-${{ matrix.name }}
+          path: standalone/*
+          if-no-files-found: error
       - uses: actions/upload-artifact@v6
         with:
           name: native-${{ matrix.name }}
@@ -58,7 +70,7 @@ jobs:
           - {os: windows-latest, name: windows-x86_64, python_arch: x64}
           - {os: windows-11-arm, name: windows-arm64, python_arch: arm64}
           - {os: macos-15, name: macos-arm64, python_arch: arm64}
-        python: ['3.11', '3.14']
+        python: ['3.11', '3.12', '3.13', '3.14']
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
