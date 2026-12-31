@@ -23,9 +23,13 @@ For installation and a first conversion, start with the
 
 The [Rust library and CLI](../rust/core/README.md) require Rust 1.98 or newer
 to build. The standalone executable has no Python dependency. The optional
-binding targets GIL-enabled CPython 3.11–3.14 and has no third-party Python
+binding targets GIL-enabled CPython 3.11–3.15 and has no third-party Python
 runtime dependencies. Source builds require Rust. Pillow and the original
 clipping implementation are used only by developer tests and reference tools.
+
+The five wheels target `cp311-abi3` and run on standard CPython 3.11 through
+3.15. Free-threaded builds such as `3.15t` require a different ABI and are
+outside this release.
 
 ## Python API
 
@@ -243,7 +247,7 @@ uv pip install --python .venv/bin/python -e ".[dev]"
 ```
 
 On Windows, the virtual environment interpreter is `.venv\Scripts\python.exe`.
-CI targets CPython 3.11–3.14 on Linux, macOS and Windows. It checks the Rust
+CI targets CPython 3.11–3.15 on Linux, macOS and Windows. It checks the Rust
 library in isolation and verifies the installed extension and CLI in a clean
 environment. The optional test dependencies provide image decoding and real
 presentation icons.

@@ -51,7 +51,7 @@ def verify_wheel(wheel: Path, expected_version: str | None = None, *, allow_loca
         retired = tuple(f"metafile_render/{folder}/" for folder in ("gdi", "emfplus", "backends", "fonts"))
         assert not any(name.startswith(retired) for name in members), "Retired renderer found in wheel"
 
-        assert SpecifierSet(metadata["Requires-Python"]) == SpecifierSet(">=3.11,<3.15"), wheel.name
+        assert SpecifierSet(metadata["Requires-Python"]) == SpecifierSet(">=3.11,<3.16"), wheel.name
         assert wheel_metadata["Root-Is-Purelib"] == "false", wheel.name
         assert wheel_metadata.get_all("Tag") == [f"cp311-abi3-{platform}"], wheel.name
         binaries = [

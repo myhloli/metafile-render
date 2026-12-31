@@ -41,7 +41,7 @@ cargo build --manifest-path rust/Cargo.toml --locked --release -p metafile-rende
 rust/target/release/metafile-render input.emf -o output.svg
 ```
 
-Rust 应用可直接引入 [metafile-render 库](rust/core/README.md)，关闭默认特性后只构建库。使用 Python 时，在启用 GIL 的 CPython 3.11–3.14 环境执行以下命令。
+Rust 应用可直接引入 [metafile-render 库](rust/core/README.md)，关闭默认特性后只构建库。使用 Python 时，在启用 GIL 的 CPython 3.11–3.15 环境执行以下命令。
 
 ```bash
 python -m pip install "metafile-render>=1,<2"

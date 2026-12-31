@@ -10,7 +10,7 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE", "rust/core/fonts/NOTICE", "rust/core/fonts/Pillow-LICENSE", "rust/core/fonts/Adobe-Symbol.txt"]
 authors = [{name = "Xiaomeng Zhao (myhloli)"}]
-requires-python = ">=3.11,<3.15"
+requires-python = ">=3.11,<3.16"
 keywords = ["wmf", "emf", "metafile", "svg", "png", "jpeg", "webp", "rendering"]
 classifiers = [
     "Programming Language :: Python :: 3 :: Only",
@@ -19,6 +19,7 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Operating System :: POSIX :: Linux",
     "Operating System :: Microsoft :: Windows",
     "Operating System :: MacOS :: MacOS X",

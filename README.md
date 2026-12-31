@@ -43,7 +43,7 @@ rust/target/release/metafile-render input.emf -o output.svg
 ```
 
 Rust applications can use the [library](https://github.com/myhloli/metafile-render/blob/v1.0.0/rust/core/README.md) with default features disabled.
-For Python, install the binding in a GIL-enabled CPython 3.11–3.14 environment.
+For Python, install the binding in a GIL-enabled CPython 3.11–3.15 environment.
 
 ```bash
 python -m pip install "metafile-render>=1,<2"

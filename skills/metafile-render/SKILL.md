@@ -12,7 +12,7 @@ integrating into an application or inspecting structured diagnostics.
 ## Prepare
 
 Use an existing suitable Python environment where possible. The package supports
-GIL-enabled CPython 3.11–3.14 on Linux, macOS, and Windows. Install it into the selected
+GIL-enabled CPython 3.11–3.15 on Linux, macOS, and Windows. Install it into the selected
 environment if needed:
 
 ```bash

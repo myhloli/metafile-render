@@ -10,10 +10,10 @@ from setuptools_rust import Binding, RustExtension
 supported = (
     platform.python_implementation() == "CPython"
     and not sysconfig.get_config_var("Py_GIL_DISABLED")
-    and (3, 11) <= sys.version_info[:2] <= (3, 14)
+    and (3, 11) <= sys.version_info[:2] <= (3, 15)
 )
 if not supported:
-    raise RuntimeError("Native wheels require GIL-enabled CPython 3.11-3.14")
+    raise RuntimeError("Native wheels require GIL-enabled CPython 3.11-3.15")
 
 setup(
     rust_extensions=[

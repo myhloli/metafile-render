@@ -20,13 +20,21 @@ verify_artifacts = sys.modules["verify_release_artifacts"].verify_artifacts
 verify_wheel = sys.modules["verify_release_artifacts"].verify_wheel
 
 
-def _wheel(directory: Path, platform: str, *, tag: str = "cp311-abi3", native: bool = True, dependency: str = "") -> Path:
+def _wheel(
+    directory: Path,
+    platform: str,
+    *,
+    tag: str = "cp311-abi3",
+    native: bool = True,
+    dependency: str = "",
+    requires_python: str = ">=3.11,<3.16",
+) -> Path:
     """构造包含真实结构元数据的门禁样本，不把伪二进制用于运行验证。"""
     path = directory / f"metafile_render-0.3.1-{tag}-{platform}.whl"
     info = "metafile_render-0.3.1.dist-info/"
     with ZipFile(path, "w") as package:
         package.writestr(
-            info + "METADATA", "Name: metafile-render\nVersion: 0.3.1\nRequires-Python: >=3.11,<3.15\n" + dependency
+            info + "METADATA", f"Name: metafile-render\nVersion: 0.3.1\nRequires-Python: {requires_python}\n" + dependency
         )
         package.writestr(info + "WHEEL", f"Root-Is-Purelib: false\nTag: {tag}-{platform}\n")
         if native:
@@ -121,4 +129,11 @@ def test_retired_components_are_rejected(tmp_path: Path) -> None:
     with ZipFile(wheel, "a") as archive:
         archive.writestr("metafile_render/backends/gdi.py", "")
     with pytest.raises(AssertionError, match="Retired renderer"):
+        verify_wheel(wheel)
+
+
+def test_rejects_wheel_excluding_python315(tmp_path: Path) -> None:
+    """即使标签仍为 cp311-abi3，也不能发布把 3.15 排除在外的旧元数据。"""
+    wheel = _wheel(tmp_path, "win_amd64", requires_python=">=3.11,<3.15")
+    with pytest.raises(AssertionError):
         verify_wheel(wheel)
